@@ -1889,5 +1889,85 @@ function calculateTotal() {
             }
         });
     </script>
+
+    <style>
+      /* Force normal document flow on mobile & in-app WebViews — overrides Tailwind CDN */
+      main {
+        display: block !important;
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      #consultation-section {
+        display: block !important;
+        position: static !important;
+        float: none !important;
+        clear: both !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        transform: none !important;
+        contain: none !important;
+      }
+
+      #consultation-section > div,
+      #step-1,
+      #step-1 > div,
+      .readings-list-grid {
+        display: block !important;
+        position: static !important;
+        float: none !important;
+        clear: both !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+
+      .readings-list-grid > label {
+        display: flex !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin-bottom: 1rem !important;
+        box-sizing: border-box !important;
+      }
+
+      @media (min-width: 640px) {
+        .readings-list-grid {
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 1rem !important;
+        }
+        .readings-list-grid > label {
+          margin-bottom: 0 !important;
+        }
+        .readings-list-grid > .full-span-card {
+          grid-column: span 2 / span 2 !important;
+        }
+      }
+
+      #reviews {
+        display: block !important;
+        position: static !important;
+        float: none !important;
+        clear: both !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin-top: 0 !important;
+        transform: none !important;
+      }
+    </style>
+</body>
+</html>
 </body>
 </html>
