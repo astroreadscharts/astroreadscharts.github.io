@@ -50,15 +50,17 @@
         }
 
         /* Consultation Section Transition */
-        #consultation-section.hidden {
-            display: none;
-            opacity: 0;
-        }
-        #consultation-section {
-            transition: opacity 0.5s ease-in-out;
-            height: auto;
-            overflow: visible;
-        }
+#consultation-section.hidden {
+    display: none !important;
+}
+#consultation-section {
+    display: block;
+    position: relative;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible;
+    clear: both;
+}
 
         /* Slideshow styles */
         .slideshow-container {
@@ -736,8 +738,8 @@
             </div>
         </section>
 
-        <!-- CLIENT REVIEWS SECTION (3 PER SCREEN WITH SIDE SCROLL ARROWS) -->
-        <section id="reviews" class="py-20 px-4 bg-white">
+       <!-- CLIENT REVIEWS SECTION (3 PER SCREEN WITH SIDE SCROLL ARROWS) -->
+        <section id="reviews" class="relative clear-both py-20 px-4 bg-white">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-12">
                     <p class="text-accent font-semibold uppercase tracking-widest text-sm mb-3">Client Experiences</p>
