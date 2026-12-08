@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <script>
+        (function () {
+            const SITE_VERSION = '2026-12-08-v2';
+            const url = new URL(window.location.href);
+            if (url.searchParams.get('v') !== SITE_VERSION) {
+                url.searchParams.set('v', SITE_VERSION);
+                window.location.replace(url.toString());
+            }
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Astroreadscharts</title>
@@ -11,6 +25,25 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
     <style>
+	/* Consultation Section Layout Fix for Mobile & In-App WebViews */
+        #consultation-section {
+            display: flow-root;
+            position: relative;
+            width: 100%;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+        #consultation-section.hidden {
+            display: none !important;
+        }
+        #reviews {
+            display: flow-root;
+            position: relative;
+            width: 100%;
+            z-index: 1;
+        }
         /* Custom colors and configuration */
         :root {
             --color-navy: #1A2F4F;
@@ -49,17 +82,26 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
-        /* Consultation Section Transition */
-#consultation-section.hidden {
-    display: none !important;
-}
+/* Consultation Section Transition */
 #consultation-section {
     display: block;
     position: relative;
+    width: 100%;
     height: auto !important;
+    min-height: 0 !important;
     max-height: none !important;
-    overflow: visible;
+    overflow: visible !important;
     clear: both;
+}
+#consultation-section.hidden {
+    display: none !important;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
 }
 
         /* Slideshow styles */
@@ -310,7 +352,7 @@
         </section>
 
         <!-- Book A Consultation Section (CONDITIONAL DISPLAY) -->
-        <section id="consultation-section" class="py-20 px-4 bg-navy text-white hidden">
+	<section id="consultation-section" style="max-height: none; height: auto;" class="relative clear-both py-20 px-4 bg-navy text-white hidden">
             <h2 class="text-4xl font-bold text-center mb-12 text-accent">Begin Your Journey</h2>
             
             <div class="max-w-4xl mx-auto bg-white p-5 sm:p-8 md:p-12 rounded-xl shadow-2xl text-navy">
@@ -1005,23 +1047,22 @@
             }
         }
 
-        // --- 2. NAVIGATION & VISIBILITY ---
+    // --- 2. NAVIGATION & VISIBILITY ---
         function showConsultationForm() {
-            if (consultationSection.classList.contains('hidden')) {
-                consultationSection.classList.remove('hidden');
-                setTimeout(() => {
-                    calculateTotal();
-                    consultationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 50);
-            } else {
+            consultationSection.classList.remove('hidden');
+            consultationSection.style.display = 'flow-root';
+            consultationSection.style.height = 'auto';
+            consultationSection.style.maxHeight = 'none';
+            calculateTotal();
+            requestAnimationFrame(() => {
                 consultationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            });
         }
 
         document.getElementById('consultation-menu-link').addEventListener('click', showConsultationForm);
         document.getElementById('consultation-menu-link-mobile').addEventListener('click', () => {
-             mobileMenu.classList.add('hidden');
-             showConsultationForm();
+            mobileMenu.classList.add('hidden');
+            showConsultationForm();
         });
 
         // --- 3. DYNAMIC PRICING LOGIC ---
