@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-08-v3';
+            const SITE_VERSION = '2026-12-08-v4';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -24,8 +24,11 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
    <style>
-        /* Consultation Section Layout Fix for All Browsers & In-App WebViews */
-        #consultation-section {
+        /* Consultation & Reviews Layout Isolation for Mobile WebViews */
+        #consultation-section,
+        #consultation-section > div,
+        #step-1,
+        #reviews {
             display: block !important;
             position: relative !important;
             width: 100% !important;
@@ -34,18 +37,32 @@
             max-height: none !important;
             overflow: visible !important;
             clear: both !important;
+            isolation: isolate;
+        }
+        #consultation-section > div {
+            max-width: 56rem !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
         }
         #consultation-section::after {
             content: "";
             display: table;
             clear: both;
         }
-        #reviews {
-            display: block !important;
-            position: relative !important;
-            width: 100% !important;
-            clear: both !important;
-            z-index: 1;
+        .readings-list-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        @media (min-width: 640px) {
+            .readings-list-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+            }
+            .readings-list-grid > .full-span-card {
+                grid-column: span 2 / span 2;
+            }
         }
         html, body {
             margin: 0;
@@ -372,7 +389,7 @@ html, body {
                     
                     <div class="mb-8">
                         <h4 class="text-lg font-bold mb-4">Select Your Readings</h4>
-                        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                        <div class="readings-list-grid text-sm">
 
                             <label class="p-3.5 border border-navy/30 rounded-lg flex items-start cursor-pointer hover:border-accent">
                                 <input type="checkbox" name="reading_type" value="Tarot" data-price="20" onchange="calculateTotal()" class="mt-1 mr-3 shrink-0 accent-accent">
@@ -422,7 +439,7 @@ html, body {
                                 </div>
                             </label>
 
-                            <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 sm:col-span-2">
+                          <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 full-span-card">
                                 <input type="checkbox" name="reading_type" value="Personal_Cosmic_Clarity" data-price="99" onchange="calculateTotal()" class="mt-1 mr-3 shrink-0 accent-accent">
                                 <div>
                                     <span class="font-bold block text-navy mb-1">The Personal Cosmic Clarity Reading ($99)</span>
@@ -430,7 +447,7 @@ html, body {
                                 </div>
                             </label>
 
-                            <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 sm:col-span-2">
+                            <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 full-span-card">
                                 <input type="checkbox" name="reading_type" value="Two_Month_Celestial_Guidance" data-price="150" onchange="calculateTotal()" class="mt-1 mr-3 shrink-0 accent-accent">
                                 <div>
                                     <span class="font-bold block text-navy mb-1">The Two-Month Celestial Guidance Experience ($150)</span>
@@ -438,7 +455,7 @@ html, body {
                                 </div>
                             </label>
 
-                            <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 sm:col-span-2">
+                            <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 full-span-card">
                                 <input type="checkbox" name="reading_type" value="Elite_Three_Month_Guidance" data-price="250" onchange="calculateTotal()" class="mt-1 mr-3 shrink-0 accent-accent">
                                 <div>
                                     <span class="font-bold block text-navy mb-1">The Elite Three-Month Celestial Roadmap ($250)</span>
