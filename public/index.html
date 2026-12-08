@@ -352,7 +352,7 @@ html, body {
         </section>
 
         <!-- Book A Consultation Section (CONDITIONAL DISPLAY) -->
-	<section id="consultation-section" style="max-height: none; height: auto;" class="relative clear-both py-20 px-4 bg-navy text-white hidden">
+	<section id="consultation-section" style="display: block; position: relative; width: 100%; height: auto; max-height: none; overflow: visible;" class="py-20 px-4 bg-navy text-white">
             <h2 class="text-4xl font-bold text-center mb-12 text-accent">Begin Your Journey</h2>
             
             <div class="max-w-4xl mx-auto bg-white p-5 sm:p-8 md:p-12 rounded-xl shadow-2xl text-navy">
@@ -1046,17 +1046,10 @@ html, body {
                 termsModal.classList.remove('flex');
             }
         }
-
-    // --- 2. NAVIGATION & VISIBILITY ---
+// --- 2. NAVIGATION & VISIBILITY ---
         function showConsultationForm() {
-            consultationSection.classList.remove('hidden');
-            consultationSection.style.display = 'flow-root';
-            consultationSection.style.height = 'auto';
-            consultationSection.style.maxHeight = 'none';
             calculateTotal();
-            requestAnimationFrame(() => {
-                consultationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
+            document.getElementById('consultation-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         document.getElementById('consultation-menu-link').addEventListener('click', showConsultationForm);
@@ -1064,6 +1057,7 @@ html, body {
             mobileMenu.classList.add('hidden');
             showConsultationForm();
         });
+
 
         // --- 3. DYNAMIC PRICING LOGIC ---
 function calculateTotal() {
