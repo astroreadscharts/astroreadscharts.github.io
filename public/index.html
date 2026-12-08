@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-08-v2';
+            const SITE_VERSION = '2026-12-08-v3';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -15,8 +16,6 @@
             }
         })();
     </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Astroreadscharts</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,26 +23,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
-    <style>
-	/* Consultation Section Layout Fix for Mobile & In-App WebViews */
+   <style>
+        /* Consultation Section Layout Fix for All Browsers & In-App WebViews */
         #consultation-section {
-            display: flow-root;
-            position: relative;
-            width: 100%;
+            display: block !important;
+            position: relative !important;
+            width: 100% !important;
             height: auto !important;
             min-height: 0 !important;
             max-height: none !important;
             overflow: visible !important;
+            clear: both !important;
         }
-        #consultation-section.hidden {
-            display: none !important;
+        #consultation-section::after {
+            content: "";
+            display: table;
+            clear: both;
         }
         #reviews {
-            display: flow-root;
-            position: relative;
-            width: 100%;
+            display: block !important;
+            position: relative !important;
+            width: 100% !important;
+            clear: both !important;
             z-index: 1;
         }
+        html, body {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overflow-x: hidden;
+        }
+
         /* Custom colors and configuration */
         :root {
             --color-navy: #1A2F4F;
