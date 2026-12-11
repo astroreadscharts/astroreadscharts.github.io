@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-12-v7';
+            const SITE_VERSION = '2026-12-12-v8';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -879,6 +879,135 @@ html, body {
             main {
                 margin-left: auto;
                 margin-right: auto;
+            }
+        }
+
+    
+        /* FINAL FIX: keep the complete consultation form in normal document flow */
+        #consultation-section {
+            display: block !important;
+            position: relative !important;
+            float: none !important;
+            clear: both !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            contain: none !important;
+            transform: none !important;
+            isolation: auto !important;
+            padding-bottom: 5rem !important;
+        }
+
+        #consultation-section > .max-w-4xl {
+            display: flow-root !important;
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            max-width: 56rem !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            contain: none !important;
+            transform: none !important;
+            margin: 0 auto !important;
+        }
+
+        #consultation-section #step-1,
+        #consultation-section #step-2 {
+            display: block !important;
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            contain: none !important;
+            transform: none !important;
+        }
+
+        #consultation-section #step-1 > *,
+        #consultation-section #step-2 > * {
+            max-height: none !important;
+        }
+
+        #consultation-section .readings-list-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        #consultation-section .readings-list-grid > label {
+            display: grid !important;
+            grid-template-columns: 20px minmax(0, 1fr) !important;
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            align-items: start !important;
+            white-space: normal !important;
+        }
+
+        #consultation-section .readings-list-grid > label > div {
+            position: static !important;
+            display: block !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+        }
+
+        #reviews {
+            display: block !important;
+            position: relative !important;
+            float: none !important;
+            clear: both !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            contain: none !important;
+            transform: none !important;
+            margin: 0 !important;
+            padding-top: 5rem !important;
+        }
+
+        #reviews > .max-w-6xl,
+        #reviews > .max-w-6xl > .text-center {
+            position: static !important;
+            display: block !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            transform: none !important;
+        }
+
+        @media (max-width: 600px) {
+            #consultation-section {
+                padding: 3rem 0.75rem 4rem !important;
+            }
+
+            #consultation-section > .max-w-4xl {
+                padding: 1rem !important;
+            }
+
+            #reviews {
+                padding: 4rem 1rem 3rem !important;
             }
         }
 
