@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    
     <link href="googleapis.com" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="src/favicon.ico">
 
     <style>
         /* Custom colors and configuration */
@@ -101,199 +101,6 @@
             display: block;
             margin: 0 auto 20px;
         }
-
-        /* Client Reviews - carousel: 3 cards desktop, 2 cards tablet/mobile */
-        .reviews-carousel-wrap {
-            position: relative;
-            padding: 0 3.25rem;
-        }
-        #review-display {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: hidden;
-            overflow-y: visible;
-            gap: 1.5rem;
-            padding: 0.25rem 0.25rem 0.75rem;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-        }
-        #review-display::-webkit-scrollbar { display: none; }
-
-        #review-display.single-review .review-card {
-            flex-basis: min(100%, 620px);
-        }
-        #review-display.single-review {
-            justify-content: center;
-        }
-
-        .review-card {
-            flex: 0 0 calc((100% - 3rem) / 3);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            box-sizing: border-box;
-        }
-        .review-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(26, 47, 79, 0.12); }
-        .review-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 1px solid rgba(26, 47, 79, 0.18);
-            background: white;
-            color: var(--color-navy);
-            box-shadow: 0 5px 16px rgba(26, 47, 79, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 5;
-            font-size: 28px;
-            line-height: 1;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .review-arrow:hover {
-            transform: translateY(-50%) scale(1.06);
-            box-shadow: 0 8px 20px rgba(26, 47, 79, 0.2);
-        }
-        .review-arrow-left { left: 0; }
-        .review-arrow-right { right: 0; }
-        @media (max-width: 767px) {
-            .reviews-carousel-wrap { padding: 0 2.75rem; }
-            .review-card { flex-basis: calc((100% - 1.5rem) / 2); }
-            .review-arrow { width: 40px; height: 40px; font-size: 24px; }
-        }
-        @media (max-width: 520px) {
-            .reviews-carousel-wrap { padding: 0 2.5rem; }
-            .review-card { flex-basis: 100%; }
-            .review-arrow { width: 38px; height: 38px; font-size: 22px; }
-        }
-    
-        /* Footer background is limited strictly to the footer itself */
-        body { background-color: var(--color-beige); }
-        main { background-color: transparent; }
-        footer { background-color: var(--color-navy); }
-    
-    
-        html, body { margin: 0; padding: 0; }
-        footer { display: block; width: 100%; margin-bottom: 0 !important; }
-
-
-        /* BLOG SECTION */
-        .blog-search { width: 100%; border: 1px solid rgba(26,47,79,.25); background: white; padding: .9rem 1rem; border-radius: .75rem; outline: none; }
-        .blog-search:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(229,184,11,.18); }
-.blog-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 1.5rem;
-    overflow-x: hidden;
-    overflow-y: visible;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-}
-
-.blog-grid::-webkit-scrollbar {
-    display: none;
-}        
-
-.blog-card {
-    background: white;
-    border: 1px solid rgba(26,47,79,.12);
-    border-radius: 1rem;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(26,47,79,.08);
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 calc((100% - 3rem) / 3);
-    box-sizing: border-box;
-}
-        .blog-card-image { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #e8eaf0; }
-        .blog-card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
-        .blog-card-meta { color: #71620c; font-size: .78rem; font-weight: 700; text-transform: uppercase; margin-bottom: .65rem; }
-        .blog-card-title { font-family: 'Playfair Display', serif; font-size: 1.45rem; line-height: 1.25; font-weight: 700; margin-bottom: .75rem; }
-        .blog-card-summary { color: rgba(26,47,79,.72); line-height: 1.7; margin-bottom: 1.25rem; flex: 1; }
-        .blog-read-button { align-self: flex-start; color: var(--color-navy); font-weight: 700; border-bottom: 2px solid var(--color-accent); padding-bottom: .15rem; cursor: pointer; }
-        .blog-article { max-width: 760px; margin: 0 auto; background: white; padding: clamp(1.5rem,5vw,4rem); border-radius: 1rem; box-shadow: 0 12px 34px rgba(26,47,79,.1); }
-        .blog-article-content p { margin-top: 1.25rem; line-height: 1.85; color: rgba(26,47,79,.86); white-space: pre-wrap; }
-        .blog-back { cursor: pointer; color: var(--color-navy); font-weight: 700; margin-bottom: 2rem; display: inline-flex; align-items: center; gap: .5rem; }
-        
-	
-
-	@media (max-width: 900px) {
-    .blog-card {
-        flex: 0 0 calc((100% - 1.5rem) / 2);
-    }
-}
-
-@media (max-width: 620px) {
-    .blog-card {
-        flex: 0 0 100%;
-    }
-}
-
-	
-
-.blog-carousel-wrap {
-    position: relative;
-    padding: 0 3.25rem;
-}
-
-.blog-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid rgba(26,47,79,.18);
-    background: white;
-    color: var(--color-navy);
-    box-shadow: 0 5px 16px rgba(26,47,79,.14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 5;
-    font-size: 28px;
-    line-height: 1;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.blog-arrow:hover:not(:disabled) {
-    transform: translateY(-50%) scale(1.06);
-    box-shadow: 0 8px 20px rgba(26,47,79,.2);
-}
-
-.blog-arrow:disabled {
-    cursor: default;
-}
-
-.blog-arrow-left {
-    left: 0;
-}
-
-.blog-arrow-right {
-    right: 0;
-}
-
-@media (max-width: 620px) {
-    .blog-carousel-wrap {
-        padding: 0 2.5rem;
-    }
-
-    .blog-arrow {
-        width: 38px;
-        height: 38px;
-        font-size: 22px;
-    }
-}
-
-
-
-
-
-
-
     </style>
 </head>
 <body class="antialiased">
@@ -305,14 +112,17 @@
                     ASTROREADSCHARTS
                 </a>
                 <nav class="hidden md:flex space-x-6">
-                    <a href="#home" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Home</a>
-                    <a id="consultation-menu-link" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Book A Consultation</a>
-                    <a href="#reviews" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Reviews</a>
-                    <a href="#blog" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Blog</a>
-                    
-                    <a href="#about" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">About</a>
-                    <a href="#contact" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Contact</a>
-                    <a href="#donation" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Donation</a>
+                <a href="#home" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Home</a>
+
+
+
+<a id="consultation-menu-link" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Book A Consultation</a>
+
+<a href="#about" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">About</a>
+
+<a href="#contact" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Contact</a>
+
+<a href="#donation" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Donation</a>
                 </nav>
                 <button id="mobile-menu-button" class="md:hidden text-white hover:text-accent p-2 rounded-md">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -323,9 +133,6 @@
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#home" class="block nav-link text-white hover:bg-navy/70 hover:text-accent px-3 py-2 rounded-md text-base font-medium">Home</a>
                 <a id="consultation-menu-link-mobile" class="block nav-link text-white hover:bg-navy/70 hover:text-accent px-3 py-2 rounded-md text-base font-medium">Book A Consultation</a>
-                
-                <a href="#reviews" class="block nav-link text-white hover:bg-navy/70 hover:text-accent px-3 py-2 rounded-md text-base font-medium">Reviews</a>
-                <a href="#blog" class="block nav-link text-white hover:bg-navy/70 hover:text-accent px-3 py-2 rounded-md text-base font-medium">Blog</a>
                 <a href="#about" class="block nav-link text-white hover:bg-navy/70 hover:text-accent px-3 py-2 rounded-md text-base font-medium">About</a>
                 <a href="#contact" class="block nav-link text-white hover:bg-navy/70 hover:text-accent px-3 py-2 rounded-md text-base font-medium">Contact</a>
                 <a href="#donation" class="block nav-link text-white hover:bg-navy/70 hover:text-accent px-3 py-2 rounded-md text-base font-medium">Donation</a>
@@ -353,29 +160,71 @@
   			  <img src="src/Astroreadscharts.jpg" alt="Astroreadscharts" class="max-w-full md:max-w-2xl rounded-xl shadow-lg border border-navy/20">
 		</div>
 		
-        <!-- Services Section (Sliding Animation) --><section class="py-16 px-4 bg-beige">
-            <h2 class="text-4xl font-bold text-center mb-12 text-navy">Our Specialized Readings</h2>
-            
-            <div class="slideshow-container">
-                <!-- Slides... (Content is functional, kept for brevity) -->
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title">BIRTHCHART READING</h2><p class="slide-description">A Birth Chart (Natal Chart) maps the exact celestial alignment at your moment of birth, revealing your cosmic blueprint. It defines your intrinsic motivations, emotional needs, core personality, and innate talents that form your life's foundation. Uncover profound self-knowledge and align your life choices with your deepest, most authentic self.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title">TAROT READING</h2><p class="slide-description">Tap into the collective unconscious using the ancient, symbolic wisdom of the 78 Tarot cards. This session provides immediate clarity on current challenges and illuminates hidden influences impacting your path forward. Gain fresh perspectives, validate your intuition, and receive strategic advice for navigating immediate decisions.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title">TRANSIT FORECAST</h2><p class="slide-description"> Transits track the current movements of the planets against your static Natal Chart to predict energetic shifts. This forecast reveals upcoming favorable windows for action and challenging periods that require rest or inner work. Proactively time your major life decisions to harmonize with celestial cycles, maximizing opportunity and minimizing struggle.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title">NUMEROLOGY READING</h2><p class="slide-description">Numerology uses the vibrational essence of numbers derived from your birth date and name to reveal fundamental life patterns. Discover your Life Path Number, Destiny Number, and Soul Urge, which define your ultimate purpose, core strengths, and hidden desires. Utilize the universal language of numbers to gain a holistic view of your unique energetic profile and potential.</p></div>
-           		<div class="mySlides"><h2 style="font-size: x-large" class="slide-title">SPIRITUAL GUIDANCE</h2><p class="slide-description">Connect with your higher self and inner wisdom through a dedicated spiritual guidance session. By exploring your unique soul blueprint, current energetic blocks, and spiritual alignment, this reading offers clarity on your life's purpose. Gain the actionable insights and cosmic perspective needed to navigate transitions, heal past patterns, and confidently step into your truest path.</p></div>
-				<div class="mySlides"><h2 style="font-size: x-large" class="slide-title">SYNASTRY & COMPATIBILITY</h2><p class="slide-description">Synastry explores the intricate cosmic dance between two birth charts to illuminate the unique dynamics of your relationship. By overlaying your planetary placements, this reading uncovers areas of effortless harmony, potential friction, and karmic bonds. Discover how your energies interact to deepen your mutual understanding, strengthen communication, and build a resilient connection.</p></div>
-				<div class="mySlides">
-    <h2 style="font-size: x-large" class="slide-title">JAIMINI ASTROLOGY</h2>
-    <p class="slide-description">Discover your soul's deepest destiny through the precise lens of Jaimini astrology. This calculation uses specialized indicators like Chara Karakas and unique planetary periods to uncover your true purpose, professional milestones and major karmic lessons that standard charts miss.</p>
-</div>
+      <!-- Services Section (Sliding Animation) -->
 
-			 	<div class="mySlides">
-    <h2 style="font-size: x-large" class="slide-title">THE PREMIUM STRATEGIC BLUEPRINT</h2>
-    <p class="slide-description">Receive an exhaustive written manual combining your Vedic and Jaimini astrology, solar return birthday chart and a comprehensive 2-year transit forecast. Safely map out your core life lessons, financial blocks and health timing. This ultimate master package includes one free tarot reading and one free consultation follow-up, delivered directly to your email within 72 hours.</p>
-</div>
 
-        </section>
+<section class="py-16 px-4 bg-beige">
+    <h2 class="text-4xl font-bold text-center mb-12 text-navy">Our Specialized Readings</h2>
 
+    <div class="slideshow-container">
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">BIRTHCHART READING</h2>
+            <p class="slide-description">Discover your unique cosmic blueprint through a detailed birth chart analysis. Understand your personality, strengths, relationships, career potential, life purpose and karmic lessons while receiving practical guidance to align with your highest potential.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">TAROT READING</h2>
+            <p class="slide-description">Receive intuitive guidance for your current situation using the wisdom of the Tarot. Gain clarity on love, career, finances, relationships and important decisions with practical insights to help you move forward confidently.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">TRANSIT FORECAST</h2>
+            <p class="slide-description">Understand how current and upcoming planetary movements influence your life. Discover favorable periods for career, relationships, finances and personal growth while preparing confidently for important opportunities and challenges.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">NUMEROLOGY READING</h2>
+            <p class="slide-description">Explore the hidden meaning behind your birth date and name through Numerology. Learn your Life Path, Destiny and Soul Urge numbers to better understand your strengths, purpose and natural abilities.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">SPIRITUAL GUIDANCE</h2>
+            <p class="slide-description">Reconnect with your higher self through personalized spiritual guidance. Receive insights into your soul purpose, current challenges, energy blocks and practical direction for healing, growth and inner peace.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">SYNASTRY & COMPATIBILITY</h2>
+            <p class="slide-description">Understand the unique dynamics between two birth charts. Discover relationship strengths, challenges, emotional compatibility and karmic connections to improve communication and build stronger relationships.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">JAIMINI ASTROLOGY</h2>
+            <p class="slide-description">Gain deeper insight into your destiny using advanced Jaimini astrology techniques. Explore your soul purpose, career direction, important life events and karmic lessons through specialized chart analysis.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">THE PREMIUM STRATEGIC BLUEPRINT</h2>
+            <p class="slide-description">Receive an extensive report combining Vedic and Jaimini astrology, your Solar Return chart and a detailed 2 year transit forecast. Includes one complimentary tarot reading and one private consultation.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">PERSONAL LIFE STRATEGY MASTERPLAN</h2>
+            <p class="slide-description">Our most comprehensive consultation featuring advanced Vedic and Jaimini techniques, Argala, Latta, Sarvatobhadra Chakra, Panchanga, remedies, energy balancing and a detailed 5 year transit forecast. Includes one complimentary consultation and one tarot consultation.</p>
+        </div>
+
+        <div class="mySlides">
+            <h2 style="font-size: x-large" class="slide-title">ASTROCARTOGRAPHY LIFE ALIGNMENT REPORT</h2>
+            <p class="slide-description">Discover the best places in the world for career, finances, relationships, education, travel and spiritual growth through a personalized Astrocartography analysis with practical relocation and travel guidance.</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+		
         <!-- Book A Consultation Section (CONDITIONAL DISPLAY) -->
 
 
@@ -394,392 +243,108 @@
         <div id="step-1">
             <h3 class="text-2xl font-semibold mb-6 border-b pb-2 border-navy/20">Step 1: Birth Details & Services</h3>
             
-         <div class="mb-8">
-    <h4 class="text-lg font-bold mb-4">Select Your Readings</h4>
-    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="mb-8">
+                <h4 class="text-lg font-bold mb-4">Select Your Readings</h4>
+                <div class="grid sm:grid-cols-2 gap-4 text-sm">
 
-        <label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
-            <input type="checkbox" name="reading_type" value="Tarot" data-price="20" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">Tarot Reading ($20)</span>
-                <span class="text-xs text-gray-600 italic">Clear, elite perspective for your most important questions. Delivered directly to your email within 24 hours.</span>
-            </div>
-        </label>
 
-        <label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
-            <input type="checkbox" name="reading_type" value="Focused_Inquiry" data-price="20" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">The Personalized Astrological Inquiry ($20)</span>
-                <span class="text-xs text-gray-600 italic">A focused astrology reading for 1 to 2 specific personal questions based on your birth chart. Ideal for gaining clear insight into a particular situation, decision, relationship, career matter, or personal concern. Your personalized written interpretation will be delivered by email within 24 hours.</span>
-            </div>
-        </label>
 
-        <label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
-            <input type="checkbox" name="reading_type" value="Synastry_Profile" data-price="20" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">Relationship Synastry Profile ($20)</span>
-                <span class="text-xs text-gray-600 italic">A personalized comparison of two birth charts exploring relationship dynamics, compatibility, strengths, challenges, communication patterns, and the deeper energetic connection between two people. Delivered via email within 24 hours.</span>
-            </div>
-        </label>
 
-        <label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
-            <input type="checkbox" name="reading_type" value="Transit_Forecast_Solo" data-price="20" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">1-Year Transit Forecast ($20)</span>
-                <span class="text-xs text-gray-600 italic">A personalized timeline mapping the major planetary influences and important periods across the next 12 months. Designed to help you understand significant phases for career, relationships, personal development, decisions, and major life changes. Delivered within 24 hours.</span>
-            </div>
-        </label>
 
-        <label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
-            <input type="checkbox" name="reading_type" value="Solar_Return" data-price="20" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">Solar Return Forecast ($20)</span>
-                <span class="text-xs text-gray-600 italic">Your personalized year-ahead Solar Return reading highlighting the major themes, opportunities, areas of growth, important developments, and energetic focus of your new solar year. Delivered within 24 hours.</span>
-            </div>
-        </label>
-
-        <label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
-            <input type="checkbox" name="reading_type" value="Ultimate_Three_In_One_Combo" data-price="45" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">The All-In-One Cosmic Bundle ($45)</span>
-                <span class="text-xs text-gray-600 italic">A complete, high-level overview featuring your Natal Chart, a 1-Year Transit Forecast of favourable times, a Numerology Profile and Tarot Alignment. Delivered within 24 hours.</span>
-            </div>
-        </label>
-
-        <label class="p-3 border-2 border-accent rounded-lg flex items-center cursor-pointer bg-accent/5 md:col-span-2">
-            <input type="checkbox" name="reading_type" value="Personal_Cosmic_Clarity" data-price="99" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">The Personal Cosmic Clarity Reading ($99)</span>
-                <span class="text-xs text-gray-600 italic">A deeply personalized Astrology and Tarot consultation combining birth chart analysis, current planetary influences, personalized timing guidance, tarot insight, and up to 5 important personal questions. Designed for clients seeking deeper clarity around relationships, career, finances, major decisions, personal growth, and important life themes. Includes one private follow-up consultation and personalized written guidance. Delivered within 72 hours.</span>
-            </div>
-        </label>
-
-        <label class="p-3 border-2 border-accent rounded-lg flex items-center cursor-pointer bg-accent/5 md:col-span-2">
-            <input type="checkbox" name="reading_type" value="Two_Month_Celestial_Guidance" data-price="150" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">The Two-Month Celestial Guidance Experience ($150)</span>
-                <span class="text-xs text-gray-600 italic">A private two-month guidance experience combining personalized astrology and tarot consultation. Includes 2 private Astrology and Tarot consultations and up to 10 personal questions across the two-month period. The first consultation focuses on your present circumstances, priorities, and immediate guidance, while the second provides fresh guidance on developing situations, upcoming influences, and next steps. Questions may cover relationships, career, finances, major decisions, personal growth, timing, and important life transitions. Includes personalized written guidance following each consultation.</span>
-            </div>
-        </label>
-
-        <label class="p-3 border-2 border-accent rounded-lg flex items-center cursor-pointer bg-accent/5 md:col-span-2">
-            <input type="checkbox" name="reading_type" value="Elite_Three_Month_Guidance" data-price="250" onchange="calculateTotal()" class="mr-3 accent-accent">
-            <div>
-                <span class="font-bold block text-navy">The Elite Three-Month Celestial Roadmap ($250)</span>
-                <span class="text-xs text-gray-600 italic">A comprehensive three month personal guidance experience combining Astrology and Tarot for clients seeking deeper support through significant life decisions, transitions, relationships, career developments, and long-term goals. Includes 3 private Astrology and Tarot consultations and up to 15 personal questions across the three-month period. Each consultation builds upon the previous one, allowing for progressive guidance throughout the three months. Includes detailed natal and transit analysis, personalized timing guidance, written guidance following each consultation, and a final forward-looking roadmap tailored to your individual circumstances.</span>
-            </div>
-        </label>
-
+<label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
+    <input type="checkbox" name="reading_type" value="1 Question Reading" data-price="25" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">1 Question Reading ($25)</span>
+        <span class="text-xs text-gray-600 italic">Receive a detailed, personalized answer to one specific question. Thoughtfully written and delivered directly to your email within 24 hours.</span>
     </div>
+</label>
 
-    <div id="price-summary" class="mt-4 hidden"></div>
-</div>
+
+
+<label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
+    <input type="checkbox" name="reading_type" value="5 Question Reading" data-price="60" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">5 Question Reading ($60)</span>
+        <span class="text-xs text-gray-600 italic">Comprehensive written guidance answering up to five personal questions with in-depth astrological insights. Delivered directly to your email within 24 hours.</span>
+    </div>
+</label>
+
+
+
+<label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
+    <input type="checkbox" name="reading_type" value="1 Hour Consultation" data-price="90" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">1 Hour Live Consultation ($90)</span>
+        <span class="text-xs text-gray-600 italic">A private one-on-one consultation to explore your questions in depth through astrology and intuitive guidance. Conducted via Google Meet or Zoom by appointment.</span>
+    </div>
+</label>
+
+
+
+<label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
+    <input type="checkbox" name="reading_type" value="Tarot" data-price="45" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">Tarot Reading ($45)</span>
+        <span class="text-xs text-gray-600 italic">Clear, elite perspective for your most important questions. Delivered directly to your email within 24 hours.</span>
+    </div>
+</label>
+
+<label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
+    <input type="checkbox" name="reading_type" value="Focused_Inquiry" data-price="35" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">The Personalized Astrological Inquiry ($35)</span>
+        <span class="text-xs text-gray-600 italic">Get clear answers directly from your birth chart regarding your specific life questions. Your detailed report will be mailed within 24 hours.</span>
+    </div>
+</label>
+
+<label class="p-3 border border-navy/30 rounded-lg flex items-center cursor-pointer hover:border-accent">
+    <input type="checkbox" name="reading_type" value="Synastry_Profile" data-price="95" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">Relationship Synastry Profile ($95)</span>
+        <span class="text-xs text-gray-600 italic">A refined comparison of two birth charts to answer your specific connection questions and map your shared energetic dynamics. Delivered via email within 24 hours.</span>
+    </div>
+</label>
+
+
+
+<label class="p-3 border-2 border-accent rounded-lg flex items-center cursor-pointer bg-accent/5 md:col-span-2">
+    <input type="checkbox" name="reading_type" value="Premium_Blueprint" data-price="125" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">🎁 The Premium Strategic Blueprint: A Celestial Legacy Gift ($125)</span>
+        <span class="text-xs text-gray-600 italic">The ultimate lifetime guidance experience, designed for those seeking exceptional clarity, strategic direction, and profound spiritual understanding through advanced Vedic and Jaimini astrology. This comprehensive masterplan includes an extensive analysis of Argala, Virodhargala, Latta, Sarvatobhadra Chakra, Panchanga, Ashtabhairava, and Ashtamatruka Shakti, along with personalized remedies, energy balancing recommendations, spiritual guidance, and karmic insights tailored specifically to your birth chart. Receive an in-depth assessment of your career, finances, relationships, marriage, family, health, higher purpose, hidden strengths, karmic challenges, ideal timing for major life decisions, and a detailed 5-year transit forecast highlighting opportunities, caution periods, and long-term planning. Every recommendation is thoughtfully explained with clear interpretations and practical guidance to help you align with your highest potential and make confident life decisions. Includes one complimentary private consultation and one complimentary tarot consultation, which may be used for yourself or gifted to one of your dear ones. Delivered within 5 to 7 business days.</span>
+    </div>
+</label>
+
+
+<label class="p-3 border-2 border-accent rounded-lg flex items-center cursor-pointer bg-accent/5 md:col-span-2">
+    <input type="checkbox" name="reading_type" value="Astrocartography_Report" data-price="50" onchange="calculateTotal()" class="mr-3 accent-accent">
+    <div>
+        <span class="font-bold block text-navy">🗺️ Astrocartography Life Alignment Report ($50)</span>
+        <span class="text-xs text-gray-600 italic">Discover how different places around the world influence your life through a personalized Astrocartography reading. This report highlights the most supportive locations for career, finances, business, relationships, marriage, education, travel, creativity, spiritual growth, and overall well-being. Receive detailed interpretations of your planetary lines and relocation influences to understand where your unique potential is best activated. Whether you are planning to relocate, study abroad, travel frequently, or simply wish to understand why certain places feel more aligned than others, this reading provides clear and practical guidance to help you make confident location-based decisions. Delivered within 3 to 5 business days.</span>
+    </div>
+</label>
+
+
+
+
+
+
+
+                </div>
+                <div id="price-summary" class="mt-4 hidden"></div>
+            </div>
 
             <div class="grid md:grid-cols-2 gap-6 mb-6">
                 <div class="md:col-span-2">
                     <label class="block text-sm font-medium mb-1">Full Name *</label>
                     <input type="text" id="name" required class="w-full p-3 border rounded-lg border-navy/30">
                 </div>
-                <div>
-                    <label for="birth-year" class="block text-sm font-medium mb-1">Birth Date *</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <select id="birth-year" class="w-full p-3 border rounded-lg border-navy/30 bg-white" aria-label="Birth year">
-                            <option value="">Year</option>
-                            <option value="2026">2026</option>
-<option value="2025">2025</option>
-<option value="2024">2024</option>
-<option value="2023">2023</option>
-<option value="2022">2022</option>
-<option value="2021">2021</option>
-<option value="2020">2020</option>
-<option value="2019">2019</option>
-<option value="2018">2018</option>
-<option value="2017">2017</option>
-<option value="2016">2016</option>
-<option value="2015">2015</option>
-<option value="2014">2014</option>
-<option value="2013">2013</option>
-<option value="2012">2012</option>
-<option value="2011">2011</option>
-<option value="2010">2010</option>
-<option value="2009">2009</option>
-<option value="2008">2008</option>
-<option value="2007">2007</option>
-<option value="2006">2006</option>
-<option value="2005">2005</option>
-<option value="2004">2004</option>
-<option value="2003">2003</option>
-<option value="2002">2002</option>
-<option value="2001">2001</option>
-<option value="2000">2000</option>
-<option value="1999">1999</option>
-<option value="1998">1998</option>
-<option value="1997">1997</option>
-<option value="1996">1996</option>
-<option value="1995">1995</option>
-<option value="1994">1994</option>
-<option value="1993">1993</option>
-<option value="1992">1992</option>
-<option value="1991">1991</option>
-<option value="1990">1990</option>
-<option value="1989">1989</option>
-<option value="1988">1988</option>
-<option value="1987">1987</option>
-<option value="1986">1986</option>
-<option value="1985">1985</option>
-<option value="1984">1984</option>
-<option value="1983">1983</option>
-<option value="1982">1982</option>
-<option value="1981">1981</option>
-<option value="1980">1980</option>
-<option value="1979">1979</option>
-<option value="1978">1978</option>
-<option value="1977">1977</option>
-<option value="1976">1976</option>
-<option value="1975">1975</option>
-<option value="1974">1974</option>
-<option value="1973">1973</option>
-<option value="1972">1972</option>
-<option value="1971">1971</option>
-<option value="1970">1970</option>
-<option value="1969">1969</option>
-<option value="1968">1968</option>
-<option value="1967">1967</option>
-<option value="1966">1966</option>
-<option value="1965">1965</option>
-<option value="1964">1964</option>
-<option value="1963">1963</option>
-<option value="1962">1962</option>
-<option value="1961">1961</option>
-<option value="1960">1960</option>
-<option value="1959">1959</option>
-<option value="1958">1958</option>
-<option value="1957">1957</option>
-<option value="1956">1956</option>
-<option value="1955">1955</option>
-<option value="1954">1954</option>
-<option value="1953">1953</option>
-<option value="1952">1952</option>
-<option value="1951">1951</option>
-<option value="1950">1950</option>
-<option value="1949">1949</option>
-<option value="1948">1948</option>
-<option value="1947">1947</option>
-<option value="1946">1946</option>
-<option value="1945">1945</option>
-<option value="1944">1944</option>
-<option value="1943">1943</option>
-<option value="1942">1942</option>
-<option value="1941">1941</option>
-<option value="1940">1940</option>
-<option value="1939">1939</option>
-<option value="1938">1938</option>
-<option value="1937">1937</option>
-<option value="1936">1936</option>
-<option value="1935">1935</option>
-<option value="1934">1934</option>
-<option value="1933">1933</option>
-<option value="1932">1932</option>
-<option value="1931">1931</option>
-<option value="1930">1930</option>
-<option value="1929">1929</option>
-<option value="1928">1928</option>
-<option value="1927">1927</option>
-<option value="1926">1926</option>
-<option value="1925">1925</option>
-<option value="1924">1924</option>
-<option value="1923">1923</option>
-<option value="1922">1922</option>
-<option value="1921">1921</option>
-<option value="1920">1920</option>
-<option value="1919">1919</option>
-<option value="1918">1918</option>
-<option value="1917">1917</option>
-<option value="1916">1916</option>
-<option value="1915">1915</option>
-<option value="1914">1914</option>
-<option value="1913">1913</option>
-<option value="1912">1912</option>
-<option value="1911">1911</option>
-<option value="1910">1910</option>
-<option value="1909">1909</option>
-<option value="1908">1908</option>
-<option value="1907">1907</option>
-<option value="1906">1906</option>
-<option value="1905">1905</option>
-<option value="1904">1904</option>
-<option value="1903">1903</option>
-<option value="1902">1902</option>
-<option value="1901">1901</option>
-<option value="1900">1900</option>
-                        </select>
-                        <select id="birth-month" class="w-full p-3 border rounded-lg border-navy/30 bg-white" aria-label="Birth month">
-                            <option value="">Month</option>
-                            <option value="01">01</option>
-<option value="02">02</option>
-<option value="03">03</option>
-<option value="04">04</option>
-<option value="05">05</option>
-<option value="06">06</option>
-<option value="07">07</option>
-<option value="08">08</option>
-<option value="09">09</option>
-<option value="10">10</option>
-<option value="11">11</option>
-<option value="12">12</option>
-                        </select>
-                        <select id="birth-day" class="w-full p-3 border rounded-lg border-navy/30 bg-white" aria-label="Birth day">
-                            <option value="">Day</option>
-                            <option value="01">01</option>
-<option value="02">02</option>
-<option value="03">03</option>
-<option value="04">04</option>
-<option value="05">05</option>
-<option value="06">06</option>
-<option value="07">07</option>
-<option value="08">08</option>
-<option value="09">09</option>
-<option value="10">10</option>
-<option value="11">11</option>
-<option value="12">12</option>
-<option value="13">13</option>
-<option value="14">14</option>
-<option value="15">15</option>
-<option value="16">16</option>
-<option value="17">17</option>
-<option value="18">18</option>
-<option value="19">19</option>
-<option value="20">20</option>
-<option value="21">21</option>
-<option value="22">22</option>
-<option value="23">23</option>
-<option value="24">24</option>
-<option value="25">25</option>
-<option value="26">26</option>
-<option value="27">27</option>
-<option value="28">28</option>
-<option value="29">29</option>
-<option value="30">30</option>
-<option value="31">31</option>
-                        </select>
-                    </div>
-                    <input type="hidden" id="dob" name="dob" value="">
-                    <p id="dob-error" class="text-red-600 text-sm mt-1 hidden"></p>
-                </div>
-                <div>
-                    <label for="birth-hour" class="block text-sm font-medium mb-1">Birth Time *</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <select id="birth-hour" class="w-full p-3 border rounded-lg border-navy/30 bg-white" aria-label="Birth hour">
-                            <option value="">Hour</option>
-                            <option value="01">01</option>
-<option value="02">02</option>
-<option value="03">03</option>
-<option value="04">04</option>
-<option value="05">05</option>
-<option value="06">06</option>
-<option value="07">07</option>
-<option value="08">08</option>
-<option value="09">09</option>
-<option value="10">10</option>
-<option value="11">11</option>
-<option value="12">12</option>
-                        </select>
-                        <select id="birth-minute" class="w-full p-3 border rounded-lg border-navy/30 bg-white" aria-label="Birth minute">
-                            <option value="">Minute</option>
-                            <option value="00">00</option>
-<option value="01">01</option>
-<option value="02">02</option>
-<option value="03">03</option>
-<option value="04">04</option>
-<option value="05">05</option>
-<option value="06">06</option>
-<option value="07">07</option>
-<option value="08">08</option>
-<option value="09">09</option>
-<option value="10">10</option>
-<option value="11">11</option>
-<option value="12">12</option>
-<option value="13">13</option>
-<option value="14">14</option>
-<option value="15">15</option>
-<option value="16">16</option>
-<option value="17">17</option>
-<option value="18">18</option>
-<option value="19">19</option>
-<option value="20">20</option>
-<option value="21">21</option>
-<option value="22">22</option>
-<option value="23">23</option>
-<option value="24">24</option>
-<option value="25">25</option>
-<option value="26">26</option>
-<option value="27">27</option>
-<option value="28">28</option>
-<option value="29">29</option>
-<option value="30">30</option>
-<option value="31">31</option>
-<option value="32">32</option>
-<option value="33">33</option>
-<option value="34">34</option>
-<option value="35">35</option>
-<option value="36">36</option>
-<option value="37">37</option>
-<option value="38">38</option>
-<option value="39">39</option>
-<option value="40">40</option>
-<option value="41">41</option>
-<option value="42">42</option>
-<option value="43">43</option>
-<option value="44">44</option>
-<option value="45">45</option>
-<option value="46">46</option>
-<option value="47">47</option>
-<option value="48">48</option>
-<option value="49">49</option>
-<option value="50">50</option>
-<option value="51">51</option>
-<option value="52">52</option>
-<option value="53">53</option>
-<option value="54">54</option>
-<option value="55">55</option>
-<option value="56">56</option>
-<option value="57">57</option>
-<option value="58">58</option>
-<option value="59">59</option>
-                        </select>
-                        <select id="birth-meridiem" class="w-full p-3 border rounded-lg border-navy/30 bg-white" aria-label="AM or PM">
-                            <option value="">AM/PM</option>
-                            <option value="AM">AM</option>
-                            <option value="PM">PM</option>
-                        </select>
-                    </div>
-                    <input type="hidden" id="time" name="time" value="">
-                    <p id="time-error" class="text-red-600 text-sm mt-1 hidden"></p>
-                </div>
-
-                <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Birth Place *</label><input type="text" id="place" class="w-full p-3 border rounded-lg border-navy/30" placeholder="City, State, Country"></div>
+                <div><label class="block text-sm font-medium mb-1">Birth Date *</label><input type="date" id="dob" class="w-full p-3 border rounded-lg border-navy/30"></div>
+                <div><label class="block text-sm font-medium mb-1">Birth Time *</label><input type="time" id="time" class="w-full p-3 border rounded-lg border-navy/30"></div>
+                <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Birth Place *</label><input type="text" id="place" class="w-full p-3 border rounded-lg border-navy/30"></div>
                 <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Email *</label><input type="email" id="email" class="w-full p-3 border rounded-lg border-navy/30"></div>
                 <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Specific Questions</label><textarea id="questions" rows="2" class="w-full p-3 border rounded-lg border-navy/30"></textarea></div>
             </div>
-
-<!-- TERMS & DISCLAIMER CONSENT CHECKBOX -->
-<div class="mb-6 pt-4 border-t border-navy/10">
-    <label class="flex items-start gap-2.5 cursor-pointer group">
-        <input 
-            type="checkbox" 
-            id="terms-consent" 
-            required 
-            onclick="this.setCustomValidity('')"
-            oninvalid="alert('Please confirm before proceeding to payment'); this.setCustomValidity(' ');" 
-            class="mt-0.5 accent-navy h-4 w-4 shrink-0 rounded border-gray-300"
-        >
-        <span class="text-xs text-gray-600 leading-normal">
-            <span class="text-red-500 font-bold">*</span> I confirm I am 18+ years of age and agree to the 
-            <button type="button" onclick="toggleTermsModal(true)" class="text-navy font-bold underline hover:text-accent inline-block">Terms of Service & Legal Disclaimer</button> 
-            (all readings are provided for personal self-reflection/entertainment purposes).
-        </span>
-    </label>
-</div>
 
             <button type="button" id="proceed-button" onclick="submitAndProceed()" class="stylish-button bg-navy text-white font-bold py-4 px-8 rounded-full w-full shadow-lg hover:bg-opacity-90 transition-all">
                 Submit Details & Proceed to Payment
@@ -834,123 +399,6 @@
         </section>
 
         <!-- Other sections (About, Contact, Donation) remain the same... -->
-        <!-- CLIENT REVIEWS SECTION -->
-        <section id="reviews" class="py-20 px-4 bg-white">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-12">
-                    <p class="text-accent font-semibold uppercase tracking-widest text-sm mb-3">Client Experiences</p>
-                    <h2 class="text-4xl md:text-5xl font-bold text-navy mb-4">What Clients Say</h2>
-                    <p class="text-lg text-navy/70 max-w-2xl mx-auto">
-                        Had a reading with Astroreadscharts? Share your experience and help others understand what they can expect.
-                    </p>
-                </div>
-
-                <div class="reviews-carousel-wrap mb-12">
-                    <button type="button" class="review-arrow review-arrow-left" id="review-prev" aria-label="Previous reviews">&#8249;</button>
-                    <div id="review-display">
-                        <div class="review-placeholder text-center py-8 text-navy/60" style="min-width:100%;">
-                            Client reviews will appear here.
-                        </div>
-                    </div>
-                    <button type="button" class="review-arrow review-arrow-right" id="review-next" aria-label="Next reviews">&#8250;</button>
-                </div>
-
-                <div class="max-w-3xl mx-auto bg-beige rounded-2xl p-6 md:p-10 shadow-lg border border-navy/10">
-                    <div class="text-center mb-8">
-                        <h3 class="text-3xl font-bold text-navy mb-2">Leave a Review</h3>
-                        <p class="text-navy/70">Your name and review are required.</p>
-                    </div>
-
-                    <form id="reviewForm">
-                        <div class="mb-5">
-                            <label for="review-name" class="block text-sm font-medium mb-1 text-navy">Your Name *</label>
-                            <input type="text" id="review-name" name="name" maxlength="100" required
-                                class="w-full p-3 border rounded-lg border-navy/30 focus:ring-accent focus:border-accent"
-                                placeholder="Enter your name">
-                        </div>
-
-                        <div class="mb-5">
-                            <label for="review-message" class="block text-sm font-medium mb-1 text-navy">Your Review *</label>
-                            <textarea id="review-message" name="review" rows="6" maxlength="1500" required
-                                class="w-full p-3 border rounded-lg border-navy/30 focus:ring-accent focus:border-accent"
-                                placeholder="Tell us about your experience with your reading..."></textarea>
-                        </div>
-
-                        <div class="flex items-start gap-3 mb-6">
-                            <input type="checkbox" id="review-permission" required aria-required="true" class="mt-1 accent-accent">
-                            <label for="review-permission" class="text-sm text-navy/75 cursor-pointer">
-                                <span class="font-semibold">I give Astroreadscharts permission to publish my name and review on this website.</span>
-                                <span class="block text-xs text-navy/60 mt-1">This permission is required to submit your review.</span>
-                            </label>
-                        </div>
-
-                        <button type="submit" id="review-submit"
-                            class="stylish-button bg-navy text-white font-bold py-3 px-8 rounded-full w-full shadow-lg">
-                            Submit Review
-                        </button>
-
-                        <p id="review-success" class="hidden mt-5 text-center text-green-700 font-medium"></p>
-                        <p id="review-error" class="hidden mt-5 text-center text-red-600 font-medium" aria-live="polite"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- BLOG SECTION -->
-        <section id="blog" class="py-20 px-4 bg-beige">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-10">
-                    <p class="text-accent font-semibold uppercase tracking-widest text-sm mb-3">Astrological Journal</p>
-                    <h2 class="text-4xl md:text-5xl font-bold text-navy mb-4">Guidance From The Stars</h2>
-                    <p class="text-lg text-navy/70 max-w-2xl mx-auto">Explore thoughtful guidance on astrology, tarot, timing and conscious living.</p>
-                </div>
-                <div id="blog-list-view">
-                    <div class="max-w-xl mx-auto mb-10">
-                        <label for="blog-search" class="sr-only">Search articles</label>
-                        <input id="blog-search" class="blog-search" type="search" placeholder="Search articles" autocomplete="off">
-                    </div>
-                    <div id="blog-status" class="text-center text-navy/60 py-4">Loading articles...</div>
-
-		<div class="blog-carousel-wrap">
-
-    <button
-        type="button"
-        class="blog-arrow blog-arrow-left"
-        id="blog-prev"
-        aria-label="Previous articles"
-    >
-        &#8249;
-    </button>
-
-    <div
-        id="blog-grid"
-        class="blog-grid"
-        aria-live="polite"
-    ></div>
-
-    <button
-        type="button"
-        class="blog-arrow blog-arrow-right"
-        id="blog-next"
-        aria-label="Next articles"
-    >
-        &#8250;
-    </button>
-
-</div>
-
-                </div>
-                <article id="blog-article-view" class="blog-article hidden" aria-live="polite">
-                    <button type="button" id="blog-back" class="blog-back" aria-label="Return to all articles">← All articles</button>
-                    <img id="blog-article-image" class="blog-card-image rounded-xl mb-8 hidden" alt="">
-                    <p id="blog-article-meta" class="blog-card-meta"></p>
-                    <h2 id="blog-article-title" class="text-4xl md:text-5xl font-bold text-navy leading-tight"></h2>
-                    <div id="blog-article-content" class="blog-article-content"></div>
-                </article>
-            </div>
-        </section>
-
         <section id="about" class="py-16 px-4">
             <h2 class="text-4xl font-bold text-center mb-12 text-navy">About</h2>
             <div class="max-w-4xl mx-auto text-lg leading-relaxed space-y-6">
@@ -971,36 +419,16 @@
                         </iframe>
                     </div>
                     <div class="flex justify-start space-x-6 pt-4">
-
-    <!-- Facebook -->
-    <a href="https://www.facebook.com/profile.php?id=61594013631935" target="_blank" rel="noopener noreferrer" class="text-navy hover:text-accent transition duration-300">
-        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2.04c-5.54 0-10 4.46-10 10 0 5.54 4.46 10 10 10 5.54 0 10-4.46 10-10 0-5.54-4.46-10-10-10zm2.22 6.64h-1.89c-.19 0-.32.06-.32.4v1.51h2.24l-.3 2.15h-1.94v6.2h-2.22v-6.2h-1.7v-2.15h1.7v-1.28c0-1.87 1.14-2.88 2.81-2.88h1.86v2.15z"/>
-        </svg>
-    </a>
-
-    <!-- Instagram -->
-    <a href="https://www.instagram.com/astroreadscharts/" target="_blank" rel="noopener noreferrer" class="text-navy hover:text-accent transition duration-300">
-        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M7.8 2c-2.71 0-4.8 2.1-4.8 4.8v10.4c0 2.7 2.09 4.8 4.8 4.8h8.4c2.7 0 4.8-2.1 4.8-4.8V6.8c0-2.7-2.1-4.8-4.8-4.8H7.8zm0 2h8.4c1.65 0 2.8 1.15 2.8 2.8v10.4c0 1.65-1.15 2.8-2.8 2.8H7.8c-1.65 0-2.8-1.15-2.8-2.8V6.8c0-1.65 1.15-2.8 2.8-2.8zm8.6 2.4c-.66 0-1.2.54-1.2 1.2s.54 1.2 1.2 1.2 1.2-.54 1.2-1.2-.54-1.2-1.2-1.2zM12 9.2c-2.64 0-4.8 2.16-4.8 4.8s2.16 4.8 4.8 4.8 4.8-2.16 4.8-4.8-2.16-4.8-4.8-4.8zm0 2c1.54 0 2.8 1.26 2.8 2.8s-1.26 2.8-2.8 2.8-2.8-1.26-2.8-2.8 1.26-2.8 2.8-2.8z"/>
-        </svg>
-    </a>
-
-    <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/astroreadscharts/" target="_blank" rel="noopener noreferrer" class="text-navy hover:text-accent transition duration-300">
-        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.54 8.99h3.56v11.46H3.54V8.99z"/>
-        </svg>
-    </a>
-
-    <!-- Gmail -->
-    <a href="mailto:astroreadshere@gmail.com" class="text-navy hover:text-accent transition duration-300">
-        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-    </a>
-
-</div>
+                        <a href="https://www.threads.com/@astroreadscharts" target="_blank" class="text-navy hover:text-accent transition duration-300">
+  						     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 960 960" aria-hidden="true">
+      					     <path d="M804.6 960H155.4C69.58 960 0 890.42 0 804.6V155.4C0 69.58 69.58 0 155.4 0h649.2C890.42 0 960 69.58 960 155.4v649.2c0 85.82-69.58 155.4-155.4 155.4z"/>
+        					 <path fill="#FFF" d="M404.63 392.13c-11.92-7.93-51.53-35.49-51.53-35.49 33.4-47.88 77.46-66.52 138.36-66.52 43.07 0 79.64 14.52 105.75 42 26.12 27.49 41.02 66.8 44.41 117.07 14.48 6.07 27.85 13.22 39.99 21.4 48.96 33 75.92 82.34 75.92 138.91 0 120.23-98.34 224.67-276.35 224.67-152.84 0-311.63-89.11-311.63-354.45 0-263.83 153.81-353.92 311.2-353.92 72.68 0 243.16 10.76 307.27 222.94l-60.12 15.63C678.33 213.2 574.4 189.14 479.11 189.14c-157.52 0-246.62 96.13-246.62 300.65 0 183.38 99.59 280.8 248.71 280.8 122.68 0 214.15-63.9 214.15-157.44 0-63.66-53.37-94.14-56.1-94.14-10.42 54.62-38.36 146.5-161.01 146.5-71.46 0-133.07-49.47-133.07-114.29 0-92.56 87.61-126.06 156.8-126.06 25.91 0 57.18 1.75 73.46 5.07 0-28.21-23.81-76.49-83.96-76.49-55.15-.01-69.14 17.92-86.84 38.39zm105.8 96.25c-90.13 0-101.79 38.51-101.79 62.7 0 38.86 46.07 51.74 70.65 51.74 45.06 0 91.35-12.52 98.63-107.31-22.85-5.14-39.88-7.13-67.49-7.13z"/>
+    						 </svg>
+						</a>			
+                        <a href="https://www.instagram.com/astroreadscharts/" target="_blank" class="text-navy hover:text-accent transition duration-300">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2c-2.71 0-4.8 2.1-4.8 4.8v10.4c0 2.7 2.09 4.8 4.8 4.8h8.4c2.7 0 4.8-2.1 4.8-4.8V6.8c0-2.7-2.1-4.8-4.8-4.8H7.8zm0 2h8.4c1.65 0 2.8 1.15 2.8 2.8v10.4c0 1.65-1.15 2.8-2.8 2.8H7.8c-1.65 0-2.8-1.15-2.8-2.8V6.8c0-1.65 1.15-2.8 2.8-2.8zm8.6 2.4c-.66 0-1.2.54-1.2 1.2s.54 1.2 1.2 1.2 1.2-.54 1.2-1.2-.54-1.2-1.2-1.2zM12 9.2c-2.64 0-4.8 2.16-4.8 4.8s2.16 4.8 4.8 4.8 4.8-2.16 4.8-4.8-2.16-4.8-4.8-4.8zm0 2c1.54 0 2.8 1.26 2.8 2.8s-1.26 2.8-2.8 2.8-2.8-1.26-2.8-2.8 1.26-2.8 2.8-2.8z"/></svg>
+                        </a>
+                    </div>
                 </div>
                  <!-- CONTACT FORM (UPDATED FOR AJAX SUBMISSION - NO REDIRECT) -->
             <div class="pt-10 border-t border-gray-200 mt-10">
@@ -1056,14 +484,9 @@
 
     </main>
 
-    <!-- Footer --><footer class="bg-navy w-full mt-16 py-8 px-4 text-center text-white/70">
+    <!-- Footer --><footer class="bg-navy mt-16 py-8 px-4 text-center text-white/70">
         <p>&copy; 2026 Astroreadscharts. All rights reserved.</p>
         <p class="text-sm mt-2">Designed with professionalism and precision.</p>
-        <div class="mt-4 text-xs">
-            <button type="button" onclick="toggleTermsModal(true)" class="underline text-white/80 hover:text-accent transition-colors">
-                Terms of Service &amp; Disclaimer
-            </button>
-        </div>
     </footer>
 
     <!-- Custom Modal for Alerts (replacing alert()) --><div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[9999] hidden items-center justify-center p-4">
@@ -1072,54 +495,6 @@
             <p id="modal-message" class="mb-6"></p>
             <button onclick="document.getElementById('custom-modal').classList.add('hidden'); document.getElementById('custom-modal').classList.remove('flex');" class="bg-navy text-white font-medium py-2 px-4 rounded-full float-right">
                 Close
-            </button>
-        </div>
-    </div>
-
-    <!-- TERMS & DISCLAIMER POP-UP MODAL -->
-    <div id="terms-modal" class="fixed inset-0 bg-black bg-opacity-60 z-[9999] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 relative shadow-2xl border-t-8 border-navy text-navy">
-
-            <button type="button" onclick="toggleTermsModal(false)" class="absolute top-4 right-4 text-gray-400 hover:text-navy font-bold text-2xl p-1 leading-none" aria-label="Close">&times;</button>
-
-            <h2 class="text-2xl font-bold text-navy mb-4 border-b pb-2">Terms of Service &amp; Disclaimer</h2>
-
-            <div class="space-y-5 text-xs text-gray-600 leading-relaxed">
-
-                <div>
-                    <h3 class="font-bold text-navy text-sm mb-1">1. Entertainment &amp; Personal Reflection Purpose</h3>
-                    <p>All astrology readings, tarot guidance, astrocartography reports, and written analyses provided by Astroreadscharts are offered exclusively for entertainment, educational, and personal self-reflection purposes. Intuitive and astrological interpretations are subjective by nature and do not constitute absolute forecasts or guaranteed outcomes.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-bold text-navy text-sm mb-1">2. No Medical, Legal, or Financial Advice</h3>
-                    <p>Our services do not replace professional legal, financial, medical, psychological, or psychiatric advice. Always consult certified professionals (licensed physicians, financial advisors, or attorneys) for any urgent medical concerns, formal legal issues, or major financial commitments.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-bold text-navy text-sm mb-1">3. Turnaround Times &amp; Delivery</h3>
-                    <p>All consultations are delivered asynchronously as written reports via email. Timelines begin after complete, accurate birth information is received:</p>
-                    <ul class="list-disc ml-5 mt-1 space-y-0.5">
-                        <li>Standard Written Readings: 24 Hours</li>
-                        <li>Astrocartography Maps: 3 – 5 Business Days</li>
-                        <li>The Premium Strategic Blueprint: 5 – 7 Business Days</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="font-bold text-navy text-sm mb-1">4. Refund &amp; Cancellation Policy</h3>
-                    <p>Due to the personal and time-intensive nature of custom chart calculations and written analyses, completed reports sent via email are non-refundable.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-bold text-navy text-sm mb-1">5. Age Requirement</h3>
-                    <p>You must be at least 18 years of age (or the age of majority in your jurisdiction) to book a reading or submit birth details on this platform.</p>
-                </div>
-
-            </div>
-
-            <button type="button" onclick="toggleTermsModal(false)" class="mt-6 w-full py-3 bg-navy text-white text-xs font-bold rounded-xl hover:bg-navy/90 transition-colors">
-                I Understand &amp; Close
             </button>
         </div>
     </div>
@@ -1145,18 +520,6 @@
             document.getElementById('custom-modal').classList.add('flex');
         }
 
-        // Terms & Disclaimer Modal
-        function toggleTermsModal(show) {
-            const termsModal = document.getElementById('terms-modal');
-            if (show) {
-                termsModal.classList.remove('hidden');
-                termsModal.classList.add('flex');
-            } else {
-                termsModal.classList.add('hidden');
-                termsModal.classList.remove('flex');
-            }
-        }
-
         // --- 2. NAVIGATION & VISIBILITY ---
         function showConsultationForm() {
             if (consultationSection.classList.contains('hidden')) {
@@ -1176,7 +539,7 @@
              showConsultationForm();
         });
 
-      // --- 3. DYNAMIC PRICING LOGIC ---
+       // --- 3. DYNAMIC PRICING LOGIC ---
 function calculateTotal() {
     const checkboxes = document.querySelectorAll('input[name="reading_type"]:checked');
     let subtotal = 0;
@@ -1251,137 +614,6 @@ function calculateTotal() {
 }
 
 
-        // --- BIRTH DATE / TIME VALIDATION ---
-        // Birth date must be YYYY-MM-DD, with a real calendar date.
-        // This includes month-specific day limits and leap-year handling.
-        function isLeapYear(year) {
-            return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
-        }
-
-        function getDaysInMonth(year, month) {
-            const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-            if (month === 2 && isLeapYear(year)) return 29;
-            return days[month - 1];
-        }
-
-        function isValidBirthDate(value) {
-            const match = value.match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/);
-            if (!match) return false;
-
-            const year = Number(match[1]);
-            const month = Number(match[2]);
-            const day = Number(match[3]);
-
-            if (year < 1900 || year > new Date().getFullYear()) return false;
-            if (month < 1 || month > 12) return false;
-
-            const maxDay = getDaysInMonth(year, month);
-            return day >= 1 && day <= maxDay;
-        }
-
-        // Birth time must be exactly HH:MM in 24-hour format.
-        function isValidBirthTime(value) {
-            return /^(0[1-9]|1[0-2]):([0-5][0-9]) (AM|PM)$/.test(value);
-        }
-
-        function setupBirthDateTimeInputs() {
-            const dob = document.getElementById('dob');
-            const year = document.getElementById('birth-year');
-            const month = document.getElementById('birth-month');
-            const day = document.getElementById('birth-day');
-
-            const time = document.getElementById('time');
-            const hour = document.getElementById('birth-hour');
-            const minute = document.getElementById('birth-minute');
-            const meridiem = document.getElementById('birth-meridiem');
-
-            function updateDayOptions() {
-                const selectedYear = Number(year.value);
-                const selectedMonth = Number(month.value);
-                const currentDay = day.value;
-
-                let maxDay = 31;
-                if (selectedYear && selectedMonth) {
-                    maxDay = getDaysInMonth(selectedYear, selectedMonth);
-                }
-
-                day.innerHTML = '<option value="">Day</option>';
-                for (let d = 1; d <= maxDay; d++) {
-                    const option = document.createElement('option');
-                    option.value = String(d).padStart(2, '0');
-                    option.textContent = String(d).padStart(2, '0');
-                    day.appendChild(option);
-                }
-
-                if (currentDay && Number(currentDay) <= maxDay) {
-                    day.value = currentDay;
-                }
-            }
-
-            function updateDateValue() {
-                dob.value = (year.value && month.value && day.value)
-                    ? year.value + '-' + month.value + '-' + day.value
-                    : '';
-            }
-
-            year.addEventListener('change', function () {
-                updateDayOptions();
-                updateDateValue();
-            });
-
-            month.addEventListener('change', function () {
-                updateDayOptions();
-                updateDateValue();
-            });
-
-            day.addEventListener('change', updateDateValue);
-
-            function updateTimeValue() {
-                time.value = (hour.value && minute.value && meridiem.value)
-                    ? hour.value + ':' + minute.value + ' ' + meridiem.value
-                    : '';
-            }
-
-            hour.addEventListener('change', updateTimeValue);
-            minute.addEventListener('change', updateTimeValue);
-            meridiem.addEventListener('change', updateTimeValue);
-        }
-
-        setupBirthDateTimeInputs();
-        function clearBirthFieldError(fieldId, errorId) {
-            const field = document.getElementById(fieldId);
-            const error = document.getElementById(errorId);
-            if (!field || !error) return;
-            field.addEventListener('input', function () {
-                error.classList.add('hidden');
-                field.classList.remove('border-red-500');
-            });
-        }
-
-        ['birth-year', 'birth-month', 'birth-day'].forEach(function (id) {
-            const field = document.getElementById(id);
-            if (field) {
-                field.addEventListener('change', function () {
-                    document.getElementById('dob-error').classList.add('hidden');
-                    ['birth-year', 'birth-month', 'birth-day'].forEach(function (fieldId) {
-                        const f = document.getElementById(fieldId);
-                        if (f) f.classList.remove('border-red-500');
-                    });
-                });
-            }
-        });
-        ['birth-hour', 'birth-minute', 'birth-meridiem'].forEach(function (id) {
-            const field = document.getElementById(id);
-            if (field) {
-                field.addEventListener('change', function () {
-                    const error = document.getElementById('time-error');
-                    error.classList.add('hidden');
-                    field.classList.remove('border-red-500');
-                });
-            }
-        });
-
-
         // --- 4. CORE SUBMISSION & TRANSITION ---
         async function submitAndProceed() {
     const nameInput = document.getElementById('name').value.trim();
@@ -1390,46 +622,6 @@ function calculateTotal() {
     const selectedReadings = Array.from(document.querySelectorAll('input[name="reading_type"]:checked'));
 
     if (!allFilled) return alertCustom('Please provide your full birth details.');
-
-    const dobEl = document.getElementById('dob');
-    const timeEl = document.getElementById('time');
-    const dobError = document.getElementById('dob-error');
-    const timeError = document.getElementById('time-error');
-
-    const dobValue = dobEl.value.trim();
-    const timeValue = timeEl.value.trim();
-
-    // No popup for date/time. Only stop progression when the entered value is invalid,
-    // and show a small inline message beside the relevant field.
-    dobError.classList.add('hidden');
-    timeError.classList.add('hidden');
-    dobEl.classList.remove('border-red-500');
-    timeEl.classList.remove('border-red-500');
-
-    let invalidBirthDetails = false;
-
-    if (!isValidBirthDate(dobValue)) {
-        dobError.textContent = 'Please select a valid year, month and day.';
-        dobError.classList.remove('hidden');
-        ['birth-year', 'birth-month', 'birth-day'].forEach(function (id) {
-            const field = document.getElementById(id);
-            if (field) field.classList.add('border-red-500');
-        });
-        invalidBirthDetails = true;
-    }
-
-    if (!isValidBirthTime(timeValue)) {
-        timeError.textContent = 'Please select hour, minute and AM/PM.';
-        timeError.classList.remove('hidden');
-        ['birth-hour', 'birth-minute', 'birth-meridiem'].forEach(function (id) {
-            const field = document.getElementById(id);
-            if (field) field.classList.add('border-red-500');
-        });
-        invalidBirthDetails = true;
-    }
-
-    if (invalidBirthDetails) return;
-
     if (selectedReadings.length === 0) return alertCustom('Please select at least one reading type.');
 
     const btn = document.getElementById('proceed-button');
@@ -1464,9 +656,10 @@ function calculateTotal() {
             // Set the new requested message logic
             const msgEl = document.getElementById('personalized-message');
             if (hasReport) {
-                msgEl.innerText = "Once payment is received, your reading will be blocked in and our experts will begin crafting your celestial analysis.";
+                msgEl.innerText = "Please complete your payment to confirm your booking. Once finished, our experts will begin your celestial analysis, and you'll receive the completed report in your inbox within 1-3 days.";
             } else {
-                msgEl.innerHTML = `Once payment is received, your reading will be blocked in. Please message us on the FB Profile - <a href="https://www.facebook.com/vardhan.astro" target="_blank" class="text-accent underline font-bold">Vardhan Astro</a> profile to finalize your session time.`;            }
+                msgEl.innerHTML = `Feel free to follow us on <b><a href="https://instagram.com/astroreadscharts" target="_blank" class="text-accent underline font-bold">Instagram</a></b>. Please do share our website with your near & dear ones 🙏🏻😊`;           
+			}
 
             // Transition to Step 2
             step1.classList.add('hidden');
@@ -1512,760 +705,8 @@ function calculateTotal() {
             setTimeout(showSlides, 5000);
         }
 
-
-        // --- CLIENT REVIEWS / GOOGLE APPS SCRIPT ---
-        const REVIEWS_API_URL = 'https://script.google.com/macros/s/AKfycbzi_ZA8njSIrMEuBVsg-RYmqm8yXPJ8fR4s_bEOIvdCmXxc_fbuarBLB61UQqmIXTCl/exec';
-
-        function escapeReviewHtml(value) {
-            const div = document.createElement('div');
-            div.textContent = value || '';
-            return div.innerHTML;
-        }
-
-        // Reviews are loaded through a script tag (JSONP) so the public GitHub
-        // Pages site does not need CORS permission from Google Apps Script.
-        function loadPublishedReviews(attempt = 0) {
-            const container = document.getElementById('review-display');
-            if (!container) return;
-
-            if (attempt === 0) {
-                container.innerHTML = '<div class="md:col-span-2 lg:col-span-3 text-center py-8 text-navy/60">Loading client reviews...</div>';
-            }
-
-            const callbackName = 'astroReviewsCallback_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-            const script = document.createElement('script');
-            let finished = false;
-
-            const cleanup = function() {
-                delete window[callbackName];
-                if (script.parentNode) script.parentNode.removeChild(script);
-            };
-
-            const retry = function() {
-                cleanup();
-                if (attempt < 2) {
-                    setTimeout(function() { loadPublishedReviews(attempt + 1); }, 1200);
-                } else {
-                    container.innerHTML = '<div class="review-placeholder text-center py-8 text-navy/60" style="min-width:100%;">No published client reviews yet.</div>';
-                }
-            };
-
-            window[callbackName] = function(data) {
-                if (finished) return;
-                finished = true;
-
-                if (!data || data.success !== true || !Array.isArray(data.reviews)) {
-                    retry();
-                    return;
-                }
-
-                if (data.reviews.length === 0) {
-                    container.innerHTML = '<div class="md:col-span-2 lg:col-span-3 text-center py-8 text-navy/60">No published client reviews yet.</div>';
-                    cleanup();
-                    return;
-                }
-
-                // Remove accidental duplicate records before displaying reviews.
-                const uniqueReviews = [];
-                const seenReviews = new Set();
-
-                data.reviews.forEach(function(review) {
-                    const name = String(review.name || '').trim();
-                    const text = String(review.text || review.review || '').trim();
-                    const id = String(review.id || '').trim();
-                    const key = id || (name.toLowerCase() + '|' + text.toLowerCase());
-
-                    if (!key || seenReviews.has(key)) return;
-                    seenReviews.add(key);
-
-                    uniqueReviews.push({
-                        id: id,
-                        name: name,
-                        text: text
-                    });
-                });
-
-                if (uniqueReviews.length === 0) {
-                    container.innerHTML = '<div class="review-placeholder text-center py-8 text-navy/60" style="min-width:100%;">No published client reviews yet.</div>';
-                    cleanup();
-                    return;
-                }
-
-                const reviewHtml = uniqueReviews.map(function(review) {
-                    return `
-                        <article class="review-card bg-beige px-6 pb-6 pt-2 rounded-2xl border border-navy/10">
-                            <div class="text-2xl text-accent mb-1 leading-none">“</div>
-                            <p class="text-navy/80 leading-relaxed mb-5">${escapeReviewHtml(review.text)}</p>
-                            <p class="font-bold text-navy">${escapeReviewHtml(review.name)}</p>
-                        </article>
-                    `;
-                }).join('');
-
-                // Render each review only once. No duplicated cards.
-                container.innerHTML = reviewHtml;
-                container.classList.toggle('single-review', uniqueReviews.length === 1);
-                setupReviewCarousel(uniqueReviews.length);
-                cleanup();
-            };
-
-            script.onerror = function() {
-                if (finished) return;
-                finished = true;
-                retry();
-            };
-
-            script.src = REVIEWS_API_URL + '?action=published&callback=' + encodeURIComponent(callbackName) + '&_=' + Date.now();
-            document.body.appendChild(script);
-
-            setTimeout(function() {
-                if (finished) return;
-                finished = true;
-                retry();
-            }, 10000);
-        }
-
-         let reviewCurrentPage = 0;
-let reviewTotalPages = 0;
-
-function setupReviewCarousel(originalCount) {
-
-    const container = document.getElementById('review-display');
-    const prev = document.getElementById('review-prev');
-    const next = document.getElementById('review-next');
-
-    if (!container || !originalCount) return;
-
-    const cards = Array.from(
-        container.querySelectorAll('.review-card')
-    );
-
-    if (!cards.length) return;
-
-    reviewTotalPages = Math.ceil(cards.length / 3);
-    reviewCurrentPage = 0;
-
-    function updateReviewCarousel() {
-
-        const card = container.querySelector('.review-card');
-
-        if (!card) return;
-
-        const cardWidth = card.getBoundingClientRect().width;
-
-        const styles = getComputedStyle(container);
-
-        const gap = parseFloat(
-            styles.columnGap ||
-            styles.gap ||
-            0
-        );
-
-        const step = (cardWidth + gap) * 3;
-
-        container.scrollTo({
-            left: step * reviewCurrentPage,
-            behavior: 'smooth'
-        });
-
-        if (prev) {
-
-            prev.disabled =
-                reviewCurrentPage === 0;
-
-            prev.style.opacity =
-                reviewCurrentPage === 0
-                    ? '0.35'
-                    : '1';
-        }
-
-        if (next) {
-
-            next.disabled =
-                reviewCurrentPage >=
-                reviewTotalPages - 1;
-
-            next.style.opacity =
-                reviewCurrentPage >=
-                reviewTotalPages - 1
-                    ? '0.35'
-                    : '1';
-        }
-
-        if (reviewTotalPages <= 1) {
-
-            if (prev) prev.style.display = 'none';
-            if (next) next.style.display = 'none';
-
-        } else {
-
-            if (prev) prev.style.display = 'flex';
-            if (next) next.style.display = 'flex';
-        }
-    }
-
-    if (prev) {
-
-        prev.onclick = function() {
-
-            if (reviewCurrentPage > 0) {
-
-                reviewCurrentPage--;
-
-                updateReviewCarousel();
-            }
-        };
-    }
-
-    if (next) {
-
-        next.onclick = function() {
-
-            if (
-                reviewCurrentPage <
-                reviewTotalPages - 1
-            ) {
-
-                reviewCurrentPage++;
-
-                updateReviewCarousel();
-            }
-        };
-    }
-
-    updateReviewCarousel();
-
-    window.addEventListener('resize', function() {
-
-        updateReviewCarousel();
-
-    });
-}
-
-        // IMPORTANT: Do not use fetch() for submission. GitHub Pages/ChatGPT
-        // Preview can block cross-origin fetches to Google Apps Script and show
-        // a network permission popup. A normal HTML form POST works without a
-        // CORS preflight and submits into a hidden iframe.
-        const reviewForm = document.getElementById('reviewForm');
-        if (reviewForm) {
-            const submitButton = document.getElementById('review-submit');
-            const successMessage = document.getElementById('review-success');
-            const errorMessage = document.getElementById('review-error');
-
-            // Always start with a clean form state.
-            successMessage.classList.add('hidden');
-            errorMessage.classList.add('hidden');
-            successMessage.textContent = '';
-            errorMessage.textContent = '';
-
-            const iframe = document.getElementById('review-submit-frame');
-
-            reviewForm.method = 'POST';
-            reviewForm.action = REVIEWS_API_URL;
-            reviewForm.target = 'review-submit-frame';
-            reviewForm.enctype = 'application/x-www-form-urlencoded';
-
-            // Create hidden iframe if it is not already in the page.
-            if (!iframe) {
-                const hiddenFrame = document.createElement('iframe');
-                hiddenFrame.name = 'review-submit-frame';
-                hiddenFrame.id = 'review-submit-frame';
-                hiddenFrame.title = 'Review submission';
-                hiddenFrame.style.display = 'none';
-                document.body.appendChild(hiddenFrame);
-            }
-
-            // Hidden action field required by Apps Script doPost().
-            let actionField = reviewForm.querySelector('input[name="action"]');
-            if (!actionField) {
-                actionField = document.createElement('input');
-                actionField.type = 'hidden';
-                actionField.name = 'action';
-                actionField.value = 'submitReview';
-                reviewForm.appendChild(actionField);
-            }
-
-            let permissionSubmitField = reviewForm.querySelector('input[name="permissionToPublish"]');
-            if (!permissionSubmitField) {
-                permissionSubmitField = document.createElement('input');
-                permissionSubmitField.type = 'hidden';
-                permissionSubmitField.name = 'permissionToPublish';
-                permissionSubmitField.value = 'true';
-                reviewForm.appendChild(permissionSubmitField);
-            }
-
-            ['review-name', 'review-message'].forEach(function(id) {
-                const field = document.getElementById(id);
-                if (field) {
-                    field.addEventListener('input', function() {
-                        successMessage.classList.add('hidden');
-                        successMessage.textContent = '';
-                    });
-                }
-            });
-
-            reviewForm.addEventListener('submit', function(event) {
-                const nameField = document.getElementById('review-name');
-                const reviewField = document.getElementById('review-message');
-                const permissionField = document.getElementById('review-permission');
-
-                successMessage.classList.add('hidden');
-                errorMessage.classList.add('hidden');
-
-                if (!nameField.value.trim()) {
-                    event.preventDefault();
-                    errorMessage.textContent = 'Please enter your name.';
-                    errorMessage.classList.remove('hidden');
-                    nameField.focus();
-                    return;
-                }
-
-                if (!reviewField.value.trim()) {
-                    event.preventDefault();
-                    errorMessage.textContent = 'Please enter your review.';
-                    errorMessage.classList.remove('hidden');
-                    reviewField.focus();
-                    return;
-                }
-
-                if (!permissionField.checked) {
-                    event.preventDefault();
-                    errorMessage.textContent = 'Please tick the permission box to allow Astroreadscharts to publish your name and review.';
-                    errorMessage.classList.remove('hidden');
-                    permissionField.focus();
-                    return;
-                }
-
-                permissionSubmitField.value = 'true';
-                submitButton.disabled = true;
-                submitButton.innerText = 'Submitting Review...';
-
-                // The form itself performs the network request. We deliberately
-                // do not inspect the iframe response, because Apps Script may
-                // redirect and browsers can block reading that cross-origin page.
-                // The review is written to Google Sheets by the backend.
-                successMessage.textContent = 'Thank you! Your review has been submitted successfully.';
-                successMessage.classList.remove('hidden');
-                errorMessage.classList.add('hidden');
-
-                // Reset after the browser has captured the form fields for POST.
-                setTimeout(function() {
-                    reviewForm.reset();
-                    permissionSubmitField.value = 'true';
-                    submitButton.disabled = false;
-                    submitButton.innerText = 'Submit Review';
-                }, 800);
-            });
-        }
-
-
-
-        // BLOG CONTENT FROM GOOGLE SHEETS
-        // Replace the address below with your deployed Google Apps Script web app address.
-        // The Sheet columns are Title, Date, Category, Summary, Content, Image, Status, Author and Slug.
-        // Only rows whose Status is Published will appear.
-        const BLOG_API_URL = 'https://script.google.com/macros/s/AKfycbwU5Q0-MR1f9N6XpAytl2LBxY_3T-ysdRUMJRXl1OUQw83IaTHNWfH9YY1Z6ReuulOg4A/exec';
-        const SAMPLE_BLOG_POSTS = [];
-        let blogPosts = [];
-
-        function escapeBlogHtml(value) {
-            const div = document.createElement('div');
-            div.textContent = String(value || '');
-            return div.innerHTML;
-        }
-
-        function blogSlug(value) {
-            return String(value || '').toLowerCase().trim().replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '_');
-        }
-
-        function safeBlogImage(value) {
-            const image = String(value || '').trim();
-            return /^https:\/\//i.test(image) ? image : '';
-        }
-
-        function normalizeBlogPosts(data) {
-            const rows = Array.isArray(data) ? data : (data && Array.isArray(data.posts) ? data.posts : []);
-            return rows.filter(function(post) {
-                return String(post.status || 'Published').toLowerCase() === 'published' && String(post.title || '').trim();
-            }).map(function(post) {
-                return {
-                    title: String(post.title || '').trim(),
-                    date: String(post.date || '').trim(),
-                    category: String(post.category || 'Astrology').trim(),
-                    summary: String(post.summary || '').trim(),
-                    content: String(post.content || '').trim(),
-                    image: safeBlogImage(post.image),
-                    status: 'Published',
-                    author: String(post.author || 'Astroreadscharts').trim(),
-                    slug: blogSlug(post.slug || post.title)
-                };
-            });
-        }
-
-
-
-
-
-
-
-function renderBlogPosts(posts) {
-
-    const grid = document.getElementById('blog-grid');
-    const status = document.getElementById('blog-status');
-
-    if (!grid || !status) return;
-
-    if (!posts.length) {
-        grid.innerHTML = '';
-        status.textContent = 'No articles found.';
-        status.classList.remove('hidden');
-        return;
-    }
-
-    status.classList.add('hidden');
-
-    grid.innerHTML = posts.map(function(post) {
-
-        const image = post.image
-            ? `<img src="${escapeBlogHtml(post.image)}" alt="${escapeBlogHtml(post.title)}" class="blog-card-image" loading="lazy">`
-            : '';
-
-        const details = [post.category, post.date]
-            .filter(Boolean)
-            .join(' • ');
-
-        return `
-            <article class="blog-card">
-                ${image}
-                <div class="blog-card-body">
-                    <p class="blog-card-meta">${escapeBlogHtml(details)}</p>
-                    <h3 class="blog-card-title">${escapeBlogHtml(post.title)}</h3>
-                    <p class="blog-card-summary">${escapeBlogHtml(post.summary || post.excerpt || '')}</p>
-                    <button type="button" class="blog-read-button" data-blog-slug="${escapeBlogHtml(post.slug)}">
-                        Read article
-                    </button>
-                </div>
-            </article>
-        `;
-
-    }).join('');
-
-    grid.querySelectorAll('[data-blog-slug]').forEach(function(button) {
-        button.addEventListener('click', function() {
-            openBlogPost(button.getAttribute('data-blog-slug'));
-        });
-    });
-
-    setupBlogCarousel();
-}
-
-
-
-
-
-function renderBlogPosts(posts) {
-    const grid = document.getElementById('blog-grid');
-    const status = document.getElementById('blog-status');
-
-    if (!grid || !status) return;
-
-    if (!posts || !posts.length) {
-        grid.innerHTML = '';
-        status.textContent = 'No articles found.';
-        status.classList.remove('hidden');
-        return;
-    }
-
-    status.classList.add('hidden');
-
-    grid.innerHTML = posts.map(function(post) {
-        const image = post.image
-            ? `<img src="${escapeBlogHtml(post.image)}" alt="${escapeBlogHtml(post.title)}" class="blog-card-image" loading="lazy">`
-            : '';
-
-        const details = [post.category, post.date]
-            .filter(Boolean)
-            .join(' • ');
-
-        return `
-            <article class="blog-card">
-                ${image}
-
-                <div class="blog-card-body">
-                    <p class="blog-card-meta">${escapeBlogHtml(details)}</p>
-
-                    <h3 class="blog-card-title">
-                        ${escapeBlogHtml(post.title)}
-                    </h3>
-
-                    <p class="blog-card-summary">
-                        ${escapeBlogHtml(post.summary || post.excerpt || '')}
-                    </p>
-
-                    <button
-                        type="button"
-                        class="blog-read-button"
-                        data-blog-slug="${escapeBlogHtml(post.slug)}">
-                        Read article
-                    </button>
-                </div>
-            </article>
-        `;
-    }).join('');
-
-    grid.querySelectorAll('[data-blog-slug]').forEach(function(button) {
-        button.addEventListener('click', function() {
-            openBlogPost(button.getAttribute('data-blog-slug'));
-        });
-    });
-
-    setupBlogCarousel();
-}
-
-
-
-
-
-
-
-
-        let blogCurrentPage = 0;
-let blogTotalPages = 0;
-
-function setupBlogCarousel() {
-
-    const grid = document.getElementById('blog-grid');
-    const prev = document.getElementById('blog-prev');
-    const next = document.getElementById('blog-next');
-
-    if (!grid || !prev || !next) return;
-
-    const cards = grid.querySelectorAll('.blog-card');
-
-    if (!cards.length) {
-        prev.style.display = 'none';
-        next.style.display = 'none';
-        return;
-    }
-
-    const cardsPerPage =
-        window.innerWidth <= 620 ? 1 :
-        window.innerWidth <= 900 ? 2 :
-        3;
-
-    blogTotalPages =
-        Math.ceil(cards.length / cardsPerPage);
-
-    blogCurrentPage = 0;
-
-    function updateBlogCarousel() {
-
-        const card = grid.querySelector('.blog-card');
-
-        if (!card) return;
-
-        const cardWidth =
-            card.getBoundingClientRect().width;
-
-        const gap =
-            parseFloat(
-                getComputedStyle(grid).gap
-            ) || 0;
-
-        const step =
-            (cardWidth + gap) * cardsPerPage;
-
-        grid.scrollTo({
-            left: step * blogCurrentPage,
-            behavior: 'smooth'
-        });
-
-        prev.disabled =
-            blogCurrentPage === 0;
-
-        next.disabled =
-            blogCurrentPage >=
-            blogTotalPages - 1;
-
-        prev.style.opacity =
-            prev.disabled ? '0.35' : '1';
-
-        next.style.opacity =
-            next.disabled ? '0.35' : '1';
-
-        if (blogTotalPages <= 1) {
-            prev.style.display = 'none';
-            next.style.display = 'none';
-        } else {
-            prev.style.display = 'flex';
-            next.style.display = 'flex';
-        }
-    }
-
-    prev.onclick = function() {
-
-        if (blogCurrentPage > 0) {
-            blogCurrentPage--;
-            updateBlogCarousel();
-        }
-    };
-
-    next.onclick = function() {
-
-        if (blogCurrentPage < blogTotalPages - 1) {
-            blogCurrentPage++;
-            updateBlogCarousel();
-        }
-    };
-
-    updateBlogCarousel();
-
-    window.addEventListener('resize', function() {
-
-        blogCurrentPage = 0;
-
-        updateBlogCarousel();
-
-    });
-}
-
-        function openBlogPost(slug) {
-            const post = blogPosts.find(function(item) { return item.slug === slug; });
-            if (!post) return;
-            document.getElementById('blog-list-view').classList.add('hidden');
-            document.getElementById('blog-article-view').classList.remove('hidden');
-            document.getElementById('blog-article-title').textContent = post.title;
-            document.getElementById('blog-article-meta').textContent = [post.category, post.date, post.author].filter(Boolean).join(' • ');
-            const content = document.getElementById('blog-article-content');
-            content.innerHTML = post.content.split(/\n\s*\n/).filter(Boolean).map(function(paragraph) {
-                return '<p>' + escapeBlogHtml(paragraph) + '</p>';
-            }).join('');
-            const image = document.getElementById('blog-article-image');
-            if (post.image) {
-                image.src = post.image;
-                image.alt = post.title;
-                image.classList.remove('hidden');
-            } else {
-                image.removeAttribute('src');
-                image.classList.add('hidden');
-            }
-            history.replaceState(null, '', '#blog=' + encodeURIComponent(post.slug));
-            document.getElementById('blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function closeBlogPost() {
-            document.getElementById('blog-article-view').classList.add('hidden');
-            document.getElementById('blog-list-view').classList.remove('hidden');
-            history.replaceState(null, '', '#blog');
-            document.getElementById('blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        
-       function loadBlogPosts() {
-
-    const status = document.getElementById('blog-status');
-
-    if (!BLOG_API_URL) {
-        blogPosts = normalizeBlogPosts(SAMPLE_BLOG_POSTS);
-        renderBlogPosts(blogPosts);
-        openBlogPostFromHash();
-        return;
-    }
-
-    const callbackName =
-        'astroBlogCallback_' +
-        Date.now() +
-        '_' +
-        Math.floor(Math.random() * 100000);
-
-    const script = document.createElement('script');
-
-    let completed = false;
-
-    function cleanup() {
-        delete window[callbackName];
-
-        if (script.parentNode) {
-            script.parentNode.removeChild(script);
-        }
-    }
-
-    window[callbackName] = function(data) {
-
-        if (completed) return;
-
-        completed = true;
-
-        console.log('BLOG DATA RECEIVED:', data);
-
-        blogPosts = normalizeBlogPosts(data);
-
-        console.log('BLOG POSTS AFTER NORMALIZE:', blogPosts);
-
-        renderBlogPosts(blogPosts);
-
-        openBlogPostFromHash();
-
-        cleanup();
-    };
-
-    script.onerror = function() {
-
-        if (completed) return;
-
-        completed = true;
-
-        console.error('BLOG APPS SCRIPT REQUEST FAILED');
-
-        status.textContent =
-            'Unable to load articles right now.';
-
-        cleanup();
-    };
-
-    script.src =
-        BLOG_API_URL +
-        '?action=publishedBlogs' +
-        '&callback=' +
-        encodeURIComponent(callbackName) +
-        '&time=' +
-        Date.now();
-
-    console.log('BLOG REQUEST:', script.src);
-
-    document.body.appendChild(script);
-
-    setTimeout(function() {
-
-        if (completed) return;
-
-        completed = true;
-
-        console.error('BLOG REQUEST TIMED OUT');
-
-        status.textContent =
-            'Unable to load articles right now.';
-
-        cleanup();
-
-    }, 15000);
-}
-        function openBlogPostFromHash() {
-            const match = location.hash.match(/^#blog=(.+)$/);
-            if (match) openBlogPost(decodeURIComponent(match[1]));tt
-        }
-
-        document.getElementById('blog-back').addEventListener('click', closeBlogPost);
-        document.getElementById('blog-search').addEventListener('input', function(event) {
-            const query = event.target.value.toLowerCase().trim();
-            renderBlogPosts(blogPosts.filter(function(post) {
-                return [post.title, post.category, post.summary, post.content].join(' ').toLowerCase().includes(query);
-            }));
-        });
-        window.addEventListener('hashchange', openBlogPostFromHash);
-
         // Initializer
         document.addEventListener('DOMContentLoaded', () => {
-            loadPublishedReviews();
-            loadBlogPosts();
             if (slides.length > 0) {
                 for (let i = 0; i < slides.length; i++) {
                     slides[i].style.transform = `translateX(${i * 100}%)`;
@@ -2275,9 +716,5 @@ function setupBlogCarousel() {
         });
         
     </script>
-
-
-
-
 </body>
 </html>
