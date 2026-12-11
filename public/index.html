@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-08-v4';
+            const SITE_VERSION = '2026-12-12-v5';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -36,15 +36,57 @@ html, body {
 }
 
 #consultation-section {
-    display: block;
+    display: flow-root;
     position: relative;
+    isolation: isolate;
     width: 100%;
-    height: auto;
+    height: auto !important;
     min-height: 0;
-    max-height: none;
+    max-height: none !important;
     overflow: visible;
     clear: both;
     scroll-margin-top: 80px;
+    box-sizing: border-box;
+}
+
+#consultation-section > .max-w-4xl,
+#consultation-section #step-1,
+#consultation-section .readings-list-grid {
+    position: relative;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
+}
+
+#consultation-section .readings-list-grid {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+#consultation-section .readings-list-grid > label {
+    display: flex !important;
+    flex: 0 0 auto;
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    height: auto !important;
+    margin: 0;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+
+#reviews {
+    display: flow-root;
+    position: relative;
+    isolation: isolate;
+    clear: both;
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
+    margin-top: 0;
     box-sizing: border-box;
 }
 
@@ -1912,83 +1954,7 @@ function calculateTotal() {
         });
     </script>
 
-    <style>
-      /* Force normal document flow on mobile & in-app WebViews — overrides Tailwind CDN */
-      main {
-        display: block !important;
-        position: static !important;
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-      }
 
-      #consultation-section {
-        display: block !important;
-        position: static !important;
-        float: none !important;
-        clear: both !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        transform: none !important;
-        contain: none !important;
-      }
-
-      #consultation-section > div,
-      #step-1,
-      #step-1 > div,
-      .readings-list-grid {
-        display: block !important;
-        position: static !important;
-        float: none !important;
-        clear: both !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        transform: none !important;
-      }
-
-      .readings-list-grid > label {
-        display: flex !important;
-        position: static !important;
-        width: 100% !important;
-        height: auto !important;
-        max-height: none !important;
-        margin-bottom: 1rem !important;
-        box-sizing: border-box !important;
-      }
-
-      @media (min-width: 640px) {
-        .readings-list-grid {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 1rem !important;
-        }
-        .readings-list-grid > label {
-          margin-bottom: 0 !important;
-        }
-        .readings-list-grid > .full-span-card {
-          grid-column: span 2 / span 2 !important;
-        }
-      }
-
-      #reviews {
-        display: block !important;
-        position: static !important;
-        float: none !important;
-        clear: both !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        margin-top: 0 !important;
-        transform: none !important;
-      }
-    </style>
  
 </body>
 </html>
