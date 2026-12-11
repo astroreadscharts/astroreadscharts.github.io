@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-12-v9';
+            const SITE_VERSION = '2026-12-12-v10';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -41,9 +41,10 @@
             margin: 0;
             padding: 0;
             scroll-behavior: smooth;
-            scroll-padding-top: 5rem;
+            scroll-padding-top: 4.5rem;
             -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
+            overflow-x: clip;
         }
 
         body {
@@ -55,7 +56,7 @@
             font-family: 'Inter', sans-serif;
             background-color: var(--color-beige);
             color: var(--color-navy);
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         main,
@@ -117,13 +118,13 @@
         }
 
         main section h2 {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
             line-height: 1.2;
             overflow-wrap: break-word;
         }
 
         .stylish-button:hover {
-            opacity: 0.9;
+            opacity: 0.92;
             transform: translateY(-1px);
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
@@ -139,7 +140,7 @@
             min-height: 0;
             max-height: none;
             overflow: visible;
-            scroll-margin-top: 5rem;
+            scroll-margin-top: 4.5rem;
         }
 
         #consultation-section.hidden {
@@ -152,6 +153,7 @@
             display: block;
             position: relative;
             width: 100%;
+            min-width: 0;
             height: auto;
             min-height: 0;
             max-height: none;
@@ -214,7 +216,7 @@
             max-width: 100%;
             line-height: 1.55;
             white-space: normal;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
             word-break: normal;
         }
 
@@ -240,7 +242,7 @@
             min-height: 0;
             max-height: none;
             overflow: visible;
-            scroll-margin-top: 5rem;
+            scroll-margin-top: 4.5rem;
         }
 
         #blog,
@@ -249,7 +251,7 @@
         #donation {
             width: 100%;
             max-width: 100%;
-            scroll-margin-top: 5rem;
+            scroll-margin-top: 4.5rem;
         }
 
         #consultation-section input,
@@ -270,7 +272,7 @@
             max-width: 900px;
             margin: auto;
             overflow: hidden;
-            min-height: 220px;
+            min-height: 240px;
             border-radius: 1rem;
             box-shadow: 0 8px 25px rgba(26, 47, 79, 0.1);
             border: 1px solid #c9d5e3;
@@ -283,17 +285,37 @@
             width: 100%;
             height: 100%;
             background: linear-gradient(160deg, var(--color-beige) 0%, #e8eaf0 100%);
-            padding: 1.5rem 1rem;
+            padding: 1.5rem 1.25rem;
             text-align: center;
-            transition: transform 1.0s ease-in-out;
+            transition: transform 0.85s ease-in-out;
             opacity: 1;
             overflow-y: auto;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-title {
+            font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+            line-height: 1.25;
+        }
+
+        .slide-description {
+            font-size: clamp(0.875rem, 2.2vw, 1rem);
+            line-height: 1.6;
+            max-width: 46rem;
+            margin-inline: auto;
         }
 
         @media (max-width: 640px) {
             .slideshow-container {
-                min-height: 290px;
+                min-height: 330px;
+            }
+
+            .mySlides {
+                justify-content: flex-start;
+                padding: 1.25rem 0.95rem;
             }
         }
 
@@ -334,7 +356,7 @@
             min-width: 0;
             height: auto;
             align-self: stretch;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
             scroll-snap-align: start;
         }
 
@@ -405,7 +427,7 @@
             height: auto;
             line-height: 1.6;
             white-space: normal;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
         }
 
         /* TABLET: 2 cards per screen */
@@ -440,29 +462,29 @@
             }
 
             header a[href="#home"] {
-                font-size: clamp(0.95rem, 4.5vw, 1.25rem);
-                letter-spacing: 0.04em;
+                font-size: clamp(0.95rem, 4.4vw, 1.2rem);
+                letter-spacing: 0.03em;
                 white-space: nowrap;
             }
 
             #home {
                 min-height: auto;
-                padding-top: 4rem;
-                padding-bottom: 4rem;
+                padding-top: 3rem;
+                padding-bottom: 3rem;
             }
 
             #home p {
-                font-size: 1rem;
-                line-height: 1.7;
+                font-size: 0.98rem;
+                line-height: 1.68;
             }
 
             main section {
-                padding-left: 1rem;
-                padding-right: 1rem;
+                padding-left: 0.875rem;
+                padding-right: 0.875rem;
             }
 
             #consultation-section {
-                padding: 3rem 0.75rem;
+                padding: 2.5rem 0.625rem;
             }
 
             #consultation-section > .max-w-4xl {
@@ -496,24 +518,29 @@
 
             #consultation-section .grid.grid-cols-3 {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 0.4rem;
+                gap: 0.35rem;
+            }
+
+            #consultation-section .grid.grid-cols-3 select {
+                padding-left: 0.45rem;
+                padding-right: 0.45rem;
+                font-size: 14px;
+            }
+
+            #dynamic-paypal-link {
+                width: 100%;
+                text-align: center;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
             }
 
             #reviews {
-                padding: 3rem 1rem;
-            }
-
-            .slideshow-container {
-                min-height: 300px;
-            }
-
-            .mySlides {
-                padding: 1.25rem 0.85rem;
+                padding: 2.5rem 0.875rem;
             }
 
             .carousel-wrap {
-                padding-left: 2.4rem;
-                padding-right: 2.4rem;
+                padding-left: 2.25rem;
+                padding-right: 2.25rem;
             }
 
             .carousel-track > .review-card,
@@ -524,9 +551,9 @@
             }
 
             .carousel-arrow {
-                width: 34px;
-                height: 34px;
-                font-size: 21px;
+                width: 32px;
+                height: 32px;
+                font-size: 20px;
             }
 
             .blog-article {
@@ -534,19 +561,19 @@
             }
 
             footer {
-                overflow-wrap: anywhere;
+                overflow-wrap: break-word;
             }
         }
 
         /* Very narrow phones */
         @media (max-width: 360px) {
             header a[href="#home"] {
-                font-size: 0.9rem;
+                font-size: 0.85rem;
                 letter-spacing: 0.02em;
             }
 
             #consultation-section > .max-w-4xl {
-                padding: 0.8rem;
+                padding: 0.75rem;
             }
 
             #consultation-section .grid.grid-cols-3 {
@@ -554,8 +581,8 @@
             }
 
             .carousel-wrap {
-                padding-left: 2.1rem;
-                padding-right: 2.1rem;
+                padding-left: 2rem;
+                padding-right: 2rem;
             }
         }
 
@@ -619,7 +646,7 @@
             font-weight: 700;
             margin-bottom: .75rem;
             color: var(--color-navy);
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
             word-break: normal;
         }
 
@@ -633,7 +660,7 @@
             -webkit-line-clamp: 4;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
             word-break: normal;
         }
 
@@ -662,7 +689,7 @@
             line-height: 1.85;
             color: rgba(26,47,79,.86);
             white-space: pre-wrap;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
             word-break: normal;
         }
 
@@ -702,7 +729,7 @@
                     <a href="#contact" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Contact</a>
                     <a href="#donation" class="nav-link text-white hover:text-accent font-medium px-3 py-2 rounded-md transition-colors">Donation</a>
                 </nav>
-                <button id="mobile-menu-button" class="md:hidden text-white hover:text-accent p-2 rounded-md">
+                <button id="mobile-menu-button" class="md:hidden text-white hover:text-accent p-2 rounded-md" aria-label="Toggle navigation menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
@@ -744,18 +771,18 @@
             <h2 class="text-4xl font-bold text-center mb-12 text-navy">Our Specialized Readings</h2>
             
             <div class="slideshow-container">
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title font-bold mb-2">BIRTHCHART READING</h2><p class="slide-description">A Birth Chart (Natal Chart) maps the exact celestial alignment at your moment of birth, revealing your cosmic blueprint. It defines your intrinsic motivations, emotional needs, core personality, and innate talents that form your life's foundation. Uncover profound self-knowledge and align your life choices with your deepest, most authentic self.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title font-bold mb-2">TAROT READING</h2><p class="slide-description">Tap into the collective unconscious using the ancient, symbolic wisdom of the 78 Tarot cards. This session provides immediate clarity on current challenges and illuminates hidden influences impacting your path forward. Gain fresh perspectives, validate your intuition, and receive strategic advice for navigating immediate decisions.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title font-bold mb-2">TRANSIT FORECAST</h2><p class="slide-description">Transits track the current movements of the planets against your static Natal Chart to predict energetic shifts. This forecast reveals upcoming favorable windows for action and challenging periods that require rest or inner work. Proactively time your major life decisions to harmonize with celestial cycles, maximizing opportunity and minimizing struggle.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title font-bold mb-2">NUMEROLOGY READING</h2><p class="slide-description">Numerology uses the vibrational essence of numbers derived from your birth date and name to reveal fundamental life patterns. Discover your Life Path Number, Destiny Number, and Soul Urge, which define your ultimate purpose, core strengths, and hidden desires. Utilize the universal language of numbers to gain a holistic view of your unique energetic profile and potential.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title font-bold mb-2">SPIRITUAL GUIDANCE</h2><p class="slide-description">Connect with your higher self and inner wisdom through a dedicated spiritual guidance session. By exploring your unique soul blueprint, current energetic blocks, and spiritual alignment, this reading offers clarity on your life's purpose. Gain the actionable insights and cosmic perspective needed to navigate transitions, heal past patterns, and confidently step into your truest path.</p></div>
-                <div class="mySlides"><h2 style="font-size: x-large" class="slide-title font-bold mb-2">SYNASTRY &amp; COMPATIBILITY</h2><p class="slide-description">Synastry explores the intricate cosmic dance between two birth charts to illuminate the unique dynamics of your relationship. By overlaying your planetary placements, this reading uncovers areas of effortless harmony, potential friction, and karmic bonds. Discover how your energies interact to deepen your mutual understanding, strengthen communication, and build a resilient connection.</p></div>
+                <div class="mySlides"><h3 class="slide-title font-bold mb-2">BIRTHCHART READING</h3><p class="slide-description">A Birth Chart (Natal Chart) maps the exact celestial alignment at your moment of birth, revealing your cosmic blueprint. It defines your intrinsic motivations, emotional needs, core personality, and innate talents that form your life's foundation. Uncover profound self-knowledge and align your life choices with your deepest, most authentic self.</p></div>
+                <div class="mySlides"><h3 class="slide-title font-bold mb-2">TAROT READING</h3><p class="slide-description">Tap into the collective unconscious using the ancient, symbolic wisdom of the 78 Tarot cards. This session provides immediate clarity on current challenges and illuminates hidden influences impacting your path forward. Gain fresh perspectives, validate your intuition, and receive strategic advice for navigating immediate decisions.</p></div>
+                <div class="mySlides"><h3 class="slide-title font-bold mb-2">TRANSIT FORECAST</h3><p class="slide-description">Transits track the current movements of the planets against your static Natal Chart to predict energetic shifts. This forecast reveals upcoming favorable windows for action and challenging periods that require rest or inner work. Proactively time your major life decisions to harmonize with celestial cycles, maximizing opportunity and minimizing struggle.</p></div>
+                <div class="mySlides"><h3 class="slide-title font-bold mb-2">NUMEROLOGY READING</h3><p class="slide-description">Numerology uses the vibrational essence of numbers derived from your birth date and name to reveal fundamental life patterns. Discover your Life Path Number, Destiny Number, and Soul Urge, which define your ultimate purpose, core strengths, and hidden desires. Utilize the universal language of numbers to gain a holistic view of your unique energetic profile and potential.</p></div>
+                <div class="mySlides"><h3 class="slide-title font-bold mb-2">SPIRITUAL GUIDANCE</h3><p class="slide-description">Connect with your higher self and inner wisdom through a dedicated spiritual guidance session. By exploring your unique soul blueprint, current energetic blocks, and spiritual alignment, this reading offers clarity on your life's purpose. Gain the actionable insights and cosmic perspective needed to navigate transitions, heal past patterns, and confidently step into your truest path.</p></div>
+                <div class="mySlides"><h3 class="slide-title font-bold mb-2">SYNASTRY &amp; COMPATIBILITY</h3><p class="slide-description">Synastry explores the intricate cosmic dance between two birth charts to illuminate the unique dynamics of your relationship. By overlaying your planetary placements, this reading uncovers areas of effortless harmony, potential friction, and karmic bonds. Discover how your energies interact to deepen your mutual understanding, strengthen communication, and build a resilient connection.</p></div>
                 <div class="mySlides">
-                    <h2 style="font-size: x-large" class="slide-title font-bold mb-2">JAIMINI ASTROLOGY</h2>
+                    <h3 class="slide-title font-bold mb-2">JAIMINI ASTROLOGY</h3>
                     <p class="slide-description">Discover your soul's deepest destiny through the precise lens of Jaimini astrology. This calculation uses specialized indicators like Chara Karakas and unique planetary periods to uncover your true purpose, professional milestones and major karmic lessons that standard charts miss.</p>
                 </div>
                 <div class="mySlides">
-                    <h2 style="font-size: x-large" class="slide-title font-bold mb-2">THE PREMIUM STRATEGIC BLUEPRINT</h2>
+                    <h3 class="slide-title font-bold mb-2">THE PREMIUM STRATEGIC BLUEPRINT</h3>
                     <p class="slide-description">Receive an exhaustive written manual combining your Vedic and Jaimini astrology, solar return birthday chart and a comprehensive 2-year transit forecast. Safely map out your core life lessons, financial blocks and health timing. This ultimate master package includes one free tarot reading and one free consultation follow-up, delivered directly to your email within 72 hours.</p>
                 </div>
             </div>
@@ -1169,18 +1196,18 @@
                             </svg>
                         </div>
                         <h3 class="text-3xl font-bold mb-2 text-navy">Thank you, <span id="display-user-name" class="text-accent"></span>!</h3>
-                        <p class="text-gray-600 mb-8 px-4 font-medium" id="personalized-message"></p>
+                        <p class="text-gray-600 mb-8 px-2 sm:px-4 font-medium" id="personalized-message"></p>
 
-                        <div class="bg-beige/30 p-6 rounded-2xl border border-navy/10 mb-8">
+                        <div class="bg-beige/30 p-4 sm:p-6 rounded-2xl border border-navy/10 mb-8">
                             <p class="text-sm uppercase tracking-widest text-gray-500 mb-2">Final Amount</p>
                             <p class="text-4xl font-extrabold text-navy mb-6" id="final-amount-display">$0.00</p>
                             
                             <div class="flex flex-col items-center justify-center space-y-6">
-                                <div class="p-4 bg-white rounded-xl shadow-md border-t-4 border-navy w-48">
+                                <div class="p-4 bg-white rounded-xl shadow-md border-t-4 border-navy w-44 sm:w-48">
                                     <img src="src/astroreadscharts.png" alt="Payment QR" class="w-full h-auto">
                                 </div>
                                 <span class="text-sm font-medium text-gray-500">or</span>
-                                <a id="dynamic-paypal-link" href="#" target="_blank" class="bg-accent text-navy font-bold py-4 px-10 rounded-full shadow-xl hover:scale-105 transition-transform">
+                                <a id="dynamic-paypal-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-accent text-navy font-bold py-4 px-10 rounded-full shadow-xl hover:scale-105 transition-transform">
                                     Pay with PayPal Link
                                 </a>
                             </div>
@@ -1211,7 +1238,7 @@
                     <button type="button" class="carousel-arrow carousel-arrow-right" id="review-next" aria-label="Next 3 reviews">&#8250;</button>
                 </div>
 
-                <div class="max-w-3xl mx-auto bg-beige rounded-2xl p-6 md:p-10 shadow-lg border border-navy/10">
+                <div class="max-w-3xl mx-auto bg-beige rounded-2xl p-5 sm:p-6 md:p-10 shadow-lg border border-navy/10">
                     <div class="text-center mb-8">
                         <h3 class="text-3xl font-bold text-navy mb-2">Leave a Review</h3>
                         <p class="text-navy/70">Your name and review are required.</p>
@@ -1233,7 +1260,7 @@
                         </div>
 
                         <div class="flex items-start gap-3 mb-6">
-                            <input type="checkbox" id="review-permission" required aria-required="true" class="mt-1 accent-accent">
+                            <input type="checkbox" id="review-permission" required aria-required="true" class="mt-1 accent-accent shrink-0">
                             <label for="review-permission" class="text-sm text-navy/75 cursor-pointer">
                                 <span class="font-semibold">I give Astroreadscharts permission to publish my name and review on this website.</span>
                                 <span class="block text-xs text-navy/60 mt-1">This permission is required to submit your review.</span>
@@ -1302,22 +1329,22 @@
                         </iframe>
                     </div>
                     <div class="flex justify-start space-x-6 pt-4">
-                        <a href="https://www.facebook.com/profile.php?id=61594013631935" target="_blank" rel="noopener noreferrer" class="text-navy hover:text-accent transition duration-300">
+                        <a href="https://www.facebook.com/profile.php?id=61594013631935" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-navy hover:text-accent transition duration-300">
                             <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 2.04c-5.54 0-10 4.46-10 10 0 5.54 4.46 10 10 10 5.54 0 10-4.46 10-10 0-5.54-4.46-10-10-10zm2.22 6.64h-1.89c-.19 0-.32.06-.32.4v1.51h2.24l-.3 2.15h-1.94v6.2h-2.22v-6.2h-1.7v-2.15h1.7v-1.28c0-1.87 1.14-2.88 2.81-2.88h1.86v2.15z"/>
                             </svg>
                         </a>
-                        <a href="https://www.instagram.com/astroreadscharts/" target="_blank" rel="noopener noreferrer" class="text-navy hover:text-accent transition duration-300">
+                        <a href="https://www.instagram.com/astroreadscharts/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-navy hover:text-accent transition duration-300">
                             <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M7.8 2c-2.71 0-4.8 2.1-4.8 4.8v10.4c0 2.7 2.09 4.8 4.8 4.8h8.4c2.7 0 4.8-2.1 4.8-4.8V6.8c0-2.7-2.1-4.8-4.8-4.8H7.8zm0 2h8.4c1.65 0 2.8 1.15 2.8 2.8v10.4c0 1.65-1.15 2.8-2.8 2.8H7.8c-1.65 0-2.8-1.15-2.8-2.8V6.8c0-1.65 1.15-2.8 2.8-2.8zm8.6 2.4c-.66 0-1.2.54-1.2 1.2s.54 1.2 1.2 1.2 1.2-.54 1.2-1.2-.54-1.2-1.2-1.2zM12 9.2c-2.64 0-4.8 2.16-4.8 4.8s2.16 4.8 4.8 4.8 4.8-2.16 4.8-4.8-2.16-4.8-4.8-4.8zm0 2c1.54 0 2.8 1.26 2.8 2.8s-1.26 2.8-2.8 2.8-2.8-1.26-2.8-2.8 1.26-2.8 2.8-2.8z"/>
                             </svg>
                         </a>
-                        <a href="https://www.linkedin.com/in/astroreadscharts/" target="_blank" rel="noopener noreferrer" class="text-navy hover:text-accent transition duration-300">
+                        <a href="https://www.linkedin.com/in/astroreadscharts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-navy hover:text-accent transition duration-300">
                             <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.54 8.99h3.56v11.46H3.54V8.99z"/>
                             </svg>
                         </a>
-                        <a href="mailto:astroreadshere@gmail.com" class="text-navy hover:text-accent transition duration-300">
+                        <a href="mailto:astroreadshere@gmail.com" aria-label="Email" class="text-navy hover:text-accent transition duration-300">
                             <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
                             </svg>
@@ -1326,7 +1353,7 @@
                 </div>
 
                 <div class="pt-10 md:pt-0 border-t md:border-t-0 border-gray-200 mt-10 md:mt-0">
-                    <div class="bg-white p-8 rounded-xl shadow-2xl border-t-4 border-navy">
+                    <div class="bg-white p-5 sm:p-8 rounded-xl shadow-2xl border-t-4 border-navy">
                         <h3 class="text-2xl font-semibold mb-4 text-navy">Send Us a Message</h3>
                         <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
                             <input type="hidden" name="access_key" value="c3f24206-b0fb-4cfd-8fda-b3e275001b4d">
@@ -1359,7 +1386,7 @@
             <p class="text-lg text-navy/80 max-w-2xl mx-auto mb-8">
                 If you have found value in our free content and guidance, your generous support allows us to continue providing high-quality astrological insights and maintaining this platform.
             </p>
-            <a href="https://www.paypal.com/paypalme/mvmahesh888" target="_blank" class="stylish-button bg-accent text-navy font-bold text-lg py-3 px-12 rounded-full shadow-lg hover:shadow-xl transition-all inline-block">
+            <a href="https://www.paypal.com/paypalme/mvmahesh888" target="_blank" rel="noopener noreferrer" class="stylish-button bg-accent text-navy font-bold text-lg py-3 px-12 rounded-full shadow-lg hover:shadow-xl transition-all inline-block">
                 Donate Now
             </a>
         </section>
@@ -1467,6 +1494,13 @@
         document.getElementById('consultation-menu-link-mobile').addEventListener('click', () => {
             mobileMenu.classList.add('hidden');
             showConsultationForm();
+        });
+
+        // Close mobile menu when any anchor link inside it is tapped
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
         });
 
         // --- 3. DYNAMIC PRICING LOGIC ---
@@ -1728,7 +1762,7 @@
                     if (hasReport) {
                         msgEl.innerText = "Once payment is received, your reading will be blocked in and our experts will begin crafting your celestial analysis.";
                     } else {
-                        msgEl.innerHTML = `Once payment is received, your reading will be blocked in. Please message us on the FB Profile - <a href="https://www.facebook.com/vardhan.astro" target="_blank" class="text-accent underline font-bold">Vardhan Astro</a> profile to finalize your session time.`;
+                        msgEl.innerHTML = `Once payment is received, your reading will be blocked in. Please message us on the FB Profile - <a href="https://www.facebook.com/vardhan.astro" target="_blank" rel="noopener noreferrer" class="text-accent underline font-bold">Vardhan Astro</a> profile to finalize your session time.`;
                     }
 
                     step1.classList.add('hidden');
@@ -2253,6 +2287,3 @@
     </script>
 </body>
 </html>
-```[cite: 1, 2]
-
-Also make sure you upload/commit this updated file to your live host (such as GitHub Pages) and test in an incognito/private window so the mobile browser doesn't show an older cached version[cite: 1, 2].
