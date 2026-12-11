@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-12-v10';
+            const SITE_VERSION = '2026-12-12-v12';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <style>
         /* Custom colors and configuration */
@@ -709,6 +709,45 @@
             width: 100%;
             margin-bottom: 0;
         }
+
+        /* Hardened Card Stacking & Mutual Visibility */
+        #consultation-section,
+        #reviews {
+            display: flow-root !important;
+            position: relative !important;
+            isolation: isolate;
+            float: none !important;
+            clear: both !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            scroll-margin-top: 4.5rem;
+        }
+
+        #consultation-section.hidden,
+        #reviews.hidden {
+            display: none !important;
+        }
+
+        #consultation-section > .max-w-4xl,
+        #consultation-section #step-1,
+        #consultation-section #step-2 {
+            display: flow-root !important;
+            position: relative !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        #consultation-section #step-1.hidden,
+        #consultation-section #step-2.hidden {
+            display: none !important;
+        }
+
     </style>
 </head>
 <body class="antialiased">
@@ -1217,68 +1256,6 @@
             </div>
         </section>
 
-        <!-- CLIENT REVIEWS SECTION (3 PER SCREEN WITH SIDE SCROLL ARROWS) -->
-        <section id="reviews" class="relative clear-both py-20 px-4 bg-white">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-12">
-                    <p class="text-accent font-semibold uppercase tracking-widest text-sm mb-3">Client Experiences</p>
-                    <h2 class="text-4xl md:text-5xl font-bold text-navy mb-4">What Clients Say</h2>
-                    <p class="text-lg text-navy/70 max-w-2xl mx-auto">
-                        Had a reading with Astroreadscharts? Share your experience and help others understand what they can expect.
-                    </p>
-                </div>
-
-                <div class="carousel-wrap mb-12">
-                    <button type="button" class="carousel-arrow carousel-arrow-left" id="review-prev" aria-label="Previous 3 reviews">&#8249;</button>
-                    <div id="review-display" class="carousel-track">
-                        <div class="text-center py-8 text-navy/60 w-full">
-                            Client reviews will appear here.
-                        </div>
-                    </div>
-                    <button type="button" class="carousel-arrow carousel-arrow-right" id="review-next" aria-label="Next 3 reviews">&#8250;</button>
-                </div>
-
-                <div class="max-w-3xl mx-auto bg-beige rounded-2xl p-5 sm:p-6 md:p-10 shadow-lg border border-navy/10">
-                    <div class="text-center mb-8">
-                        <h3 class="text-3xl font-bold text-navy mb-2">Leave a Review</h3>
-                        <p class="text-navy/70">Your name and review are required.</p>
-                    </div>
-
-                    <form id="reviewForm">
-                        <div class="mb-5">
-                            <label for="review-name" class="block text-sm font-medium mb-1 text-navy">Your Name *</label>
-                            <input type="text" id="review-name" name="name" maxlength="100" required
-                                class="w-full p-3 border rounded-lg border-navy/30 focus:ring-accent focus:border-accent"
-                                placeholder="Enter your name">
-                        </div>
-
-                        <div class="mb-5">
-                            <label for="review-message" class="block text-sm font-medium mb-1 text-navy">Your Review *</label>
-                            <textarea id="review-message" name="review" rows="6" maxlength="1500" required
-                                class="w-full p-3 border rounded-lg border-navy/30 focus:ring-accent focus:border-accent"
-                                placeholder="Tell us about your experience with your reading..."></textarea>
-                        </div>
-
-                        <div class="flex items-start gap-3 mb-6">
-                            <input type="checkbox" id="review-permission" required aria-required="true" class="mt-1 accent-accent shrink-0">
-                            <label for="review-permission" class="text-sm text-navy/75 cursor-pointer">
-                                <span class="font-semibold">I give Astroreadscharts permission to publish my name and review on this website.</span>
-                                <span class="block text-xs text-navy/60 mt-1">This permission is required to submit your review.</span>
-                            </label>
-                        </div>
-
-                        <button type="submit" id="review-submit"
-                            class="stylish-button bg-navy text-white font-bold py-3 px-8 rounded-full w-full shadow-lg">
-                            Submit Review
-                        </button>
-
-                        <p id="review-success" class="hidden mt-5 text-center text-green-700 font-medium"></p>
-                        <p id="review-error" class="hidden mt-5 text-center text-red-600 font-medium" aria-live="polite"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
         <!-- BLOG SECTION (3 PER SCREEN WITH SIDE SCROLL ARROWS) -->
         <section id="blog" class="py-20 px-4 bg-beige">
             <div class="max-w-6xl mx-auto">
@@ -1377,6 +1354,68 @@
                             </button>
                         </form>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENT REVIEWS SECTION (3 PER SCREEN WITH SIDE SCROLL ARROWS) -->
+        <section id="reviews" class="hidden relative clear-both py-16 px-4">
+            <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl border border-navy/10 p-5 sm:p-8 md:p-12">
+                <div class="text-center mb-12">
+                    <p class="text-accent font-semibold uppercase tracking-widest text-sm mb-3">Client Experiences</p>
+                    <h2 class="text-4xl md:text-5xl font-bold text-navy mb-4">What Clients Say</h2>
+                    <p class="text-lg text-navy/70 max-w-2xl mx-auto">
+                        Had a reading with Astroreadscharts? Share your experience and help others understand what they can expect.
+                    </p>
+                </div>
+
+                <div class="carousel-wrap mb-12">
+                    <button type="button" class="carousel-arrow carousel-arrow-left" id="review-prev" aria-label="Previous 3 reviews">&#8249;</button>
+                    <div id="review-display" class="carousel-track">
+                        <div class="text-center py-8 text-navy/60 w-full">
+                            Client reviews will appear here.
+                        </div>
+                    </div>
+                    <button type="button" class="carousel-arrow carousel-arrow-right" id="review-next" aria-label="Next 3 reviews">&#8250;</button>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-beige rounded-2xl p-5 sm:p-6 md:p-10 shadow-lg border border-navy/10">
+                    <div class="text-center mb-8">
+                        <h3 class="text-3xl font-bold text-navy mb-2">Leave a Review</h3>
+                        <p class="text-navy/70">Your name and review are required.</p>
+                    </div>
+
+                    <form id="reviewForm">
+                        <div class="mb-5">
+                            <label for="review-name" class="block text-sm font-medium mb-1 text-navy">Your Name *</label>
+                            <input type="text" id="review-name" name="name" maxlength="100" required
+                                class="w-full p-3 border rounded-lg border-navy/30 focus:ring-accent focus:border-accent"
+                                placeholder="Enter your name">
+                        </div>
+
+                        <div class="mb-5">
+                            <label for="review-message" class="block text-sm font-medium mb-1 text-navy">Your Review *</label>
+                            <textarea id="review-message" name="review" rows="6" maxlength="1500" required
+                                class="w-full p-3 border rounded-lg border-navy/30 focus:ring-accent focus:border-accent"
+                                placeholder="Tell us about your experience with your reading..."></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-3 mb-6">
+                            <input type="checkbox" id="review-permission" required aria-required="true" class="mt-1 accent-accent shrink-0">
+                            <label for="review-permission" class="text-sm text-navy/75 cursor-pointer">
+                                <span class="font-semibold">I give Astroreadscharts permission to publish my name and review on this website.</span>
+                                <span class="block text-xs text-navy/60 mt-1">This permission is required to submit your review.</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" id="review-submit"
+                            class="stylish-button bg-navy text-white font-bold py-3 px-8 rounded-full w-full shadow-lg">
+                            Submit Review
+                        </button>
+
+                        <p id="review-success" class="hidden mt-5 text-center text-green-700 font-medium"></p>
+                        <p id="review-error" class="hidden mt-5 text-center text-red-600 font-medium" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
         </section>
@@ -1485,15 +1524,49 @@
         }
 
         // --- 2. NAVIGATION & VISIBILITY ---
+        const reviewsSection = document.getElementById('reviews');
+
         function showConsultationForm() {
+            if (reviewsSection) {
+                reviewsSection.classList.add('hidden');
+            }
+            if (consultationSection) {
+                consultationSection.classList.remove('hidden');
+            }
             calculateTotal();
-            document.getElementById('consultation-section').scrollIntoView({ behavior: 'auto', block: 'start' });
+            document.getElementById('consultation-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showReviewsSection(event) {
+            if (event) event.preventDefault();
+            if (consultationSection) {
+                consultationSection.classList.add('hidden');
+            }
+            if (reviewsSection) {
+                reviewsSection.classList.remove('hidden');
+                initPagedCarousel({
+                    trackId: 'review-display',
+                    prevId: 'review-prev',
+                    nextId: 'review-next',
+                    itemSelector: '.review-card',
+                    autoSlideMs: 7000
+                });
+                reviewsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            history.replaceState(null, '', '#reviews');
         }
 
         document.getElementById('consultation-menu-link').addEventListener('click', showConsultationForm);
         document.getElementById('consultation-menu-link-mobile').addEventListener('click', () => {
             mobileMenu.classList.add('hidden');
             showConsultationForm();
+        });
+
+        document.querySelectorAll('a[href="#reviews"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                mobileMenu.classList.add('hidden');
+                showReviewsSection(e);
+            });
         });
 
         // Close mobile menu when any anchor link inside it is tapped
@@ -2260,6 +2333,10 @@
         }
 
         function openBlogPostFromHash() {
+            if (location.hash === '#reviews') {
+                showReviewsSection();
+                return;
+            }
             const match = location.hash.match(/^#blog=(.+)$/);
             if (match) openBlogPost(decodeURIComponent(match[1]));
         }
