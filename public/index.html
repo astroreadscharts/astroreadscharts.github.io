@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-12-v5';
+            const SITE_VERSION = '2026-12-12-v7';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -36,15 +36,16 @@ html, body {
 }
 
 #consultation-section {
-    display: flow-root;
+    display: flow-root !important;
     position: relative;
     isolation: isolate;
+    float: none !important;
+    clear: both !important;
     width: 100%;
     height: auto !important;
     min-height: 0;
     max-height: none !important;
     overflow: visible;
-    clear: both;
     scroll-margin-top: 80px;
     box-sizing: border-box;
 }
@@ -66,27 +67,52 @@ html, body {
 }
 
 #consultation-section .readings-list-grid > label {
-    display: flex !important;
-    flex: 0 0 auto;
+    display: grid !important;
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: start;
     position: relative;
+    float: none !important;
     width: 100%;
+    min-width: 0;
     min-height: 0;
     height: auto !important;
+    max-height: none !important;
     margin: 0;
-    align-items: flex-start;
+    padding: 0.875rem;
+    box-sizing: border-box;
+}
+
+#consultation-section .readings-list-grid > label > input {
+    position: static !important;
+    float: none !important;
+    margin: 0.25rem 0 0;
+}
+
+#consultation-section .readings-list-grid > label > div {
+    display: block;
+    position: relative;
+    float: none !important;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
     box-sizing: border-box;
 }
 
 #reviews {
-    display: flow-root;
+    display: block !important;
     position: relative;
     isolation: isolate;
-    clear: both;
+    float: none !important;
+    clear: both !important;
     width: 100%;
     height: auto !important;
     min-height: 0;
     max-height: none !important;
-    margin-top: 0;
+    margin-top: 3rem;
     box-sizing: border-box;
 }
 
@@ -143,15 +169,17 @@ html, body {
 }
 
 #reviews {
-    display: block;
+    display: flow-root !important;
     position: relative;
+    isolation: isolate;
+    float: none !important;
     width: 100%;
-    height: auto;
+    height: auto !important;
     min-height: 0;
-    max-height: none;
+    max-height: none !important;
     overflow: visible;
-    clear: both;
-    margin-top: 0;
+    clear: both !important;
+    margin-top: 3rem !important;
     box-sizing: border-box;
 }
 
@@ -173,10 +201,6 @@ html, body {
             font-family: 'Inter', sans-serif;
             background-color: var(--color-beige);
             color: var(--color-navy);
-            user-select: none;
-            -webkit-user-select: none; 
-            -moz-user-select: none;    
-            -ms-user-select: none;
         }
         .bg-navy { background-color: var(--color-navy); }
         .text-navy { color: var(--color-navy); }
@@ -364,6 +388,500 @@ html, body {
         .blog-article { max-width: 760px; margin: 0 auto; background: white; padding: clamp(1.5rem,5vw,4rem); border-radius: 1rem; box-shadow: 0 12px 34px rgba(26,47,79,.1); }
         .blog-article-content p { margin-top: 1.25rem; line-height: 1.85; color: rgba(26,47,79,.86); white-space: pre-wrap; }
         .blog-back { cursor: pointer; color: var(--color-navy); font-weight: 700; margin-bottom: 2rem; display: inline-flex; align-items: center; gap: .5rem; }
+    
+        /* FINAL RESPONSIVE LAYOUT: Android Chrome, Samsung Internet and WebViews */
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        #consultation-section {
+            display: flow-root !important;
+            position: relative !important;
+            float: none !important;
+            clear: both !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            isolation: isolate;
+        }
+
+        #consultation-section > .max-w-4xl,
+        #consultation-section #step-1,
+        #consultation-section #step-2 {
+            display: block;
+            position: relative;
+            float: none !important;
+            width: 100%;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        #consultation-section .readings-list-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 1rem !important;
+            width: 100%;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+        }
+
+        #consultation-section .readings-list-grid > label {
+            display: grid !important;
+            grid-template-columns: 20px minmax(0, 1fr) !important;
+            align-items: start !important;
+            column-gap: 0.75rem !important;
+            position: relative !important;
+            float: none !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0.875rem !important;
+            line-height: 1.5 !important;
+            white-space: normal !important;
+            overflow: visible !important;
+        }
+
+        #consultation-section .readings-list-grid > label > input {
+            display: block;
+            position: static !important;
+            float: none !important;
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            margin: 0.2rem 0 0 !important;
+        }
+
+        #consultation-section .readings-list-grid > label > div {
+            display: block !important;
+            position: relative !important;
+            float: none !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            line-height: 1.55 !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        #consultation-section .readings-list-grid > label span {
+            line-height: 1.55 !important;
+            white-space: normal !important;
+        }
+
+        #reviews {
+            display: flow-root !important;
+            position: relative !important;
+            isolation: isolate;
+            float: none !important;
+            clear: both !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            margin: 3rem 0 0 !important;
+            overflow: visible !important;
+        }
+
+        #reviews .carousel-wrap {
+            min-width: 0;
+        }
+
+        #review-display {
+            display: flex !important;
+            flex-flow: row nowrap !important;
+            align-items: stretch !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+        }
+
+        #review-display > .review-card {
+            display: flex !important;
+            flex: 0 0 calc((100% - 3rem) / 3) !important;
+            width: calc((100% - 3rem) / 3) !important;
+            max-width: calc((100% - 3rem) / 3) !important;
+            min-width: 0 !important;
+            height: auto !important;
+            min-height: 0 !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere;
+            scroll-snap-align: start;
+        }
+
+        #review-display .review-card p {
+            position: static !important;
+            height: auto !important;
+            line-height: 1.6 !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 900px) {
+            #review-display > .review-card {
+                flex-basis: calc((100% - 1.5rem) / 2) !important;
+                width: calc((100% - 1.5rem) / 2) !important;
+                max-width: calc((100% - 1.5rem) / 2) !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #consultation-section {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+
+            #consultation-section > .max-w-4xl {
+                padding: 1.125rem !important;
+            }
+
+            #consultation-section .readings-list-grid {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            #reviews {
+                margin-top: 2.5rem !important;
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+
+            #review-display > .review-card {
+                flex-basis: 100% !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            #reviews .carousel-wrap {
+                padding-left: 2.6rem;
+                padding-right: 2.6rem;
+            }
+        }
+
+        @media (min-width: 640px) {
+            #consultation-section .readings-list-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            #consultation-section .readings-list-grid > .full-span-card {
+                grid-column: span 2 !important;
+            }
+        }
+
+    
+        /* UNIVERSAL RESPONSIVE LAYOUT: phones, tablets, laptops and desktops */
+        html {
+            width: 100%;
+            min-width: 0;
+            scroll-padding-top: 5rem;
+        }
+
+        body {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        main,
+        header,
+        footer,
+        section,
+        nav,
+        article,
+        .carousel-wrap,
+        .carousel-track {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        img,
+        video,
+        iframe,
+        svg {
+            max-width: 100%;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            max-width: 100%;
+            font: inherit;
+        }
+
+        input,
+        select,
+        textarea {
+            min-width: 0;
+        }
+
+        #home h1 {
+            font-size: clamp(2.15rem, 5.5vw, 4.5rem);
+            line-height: 1.12;
+            overflow-wrap: break-word;
+        }
+
+        main section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            line-height: 1.2;
+            overflow-wrap: break-word;
+        }
+
+        #consultation-section,
+        #reviews,
+        #blog,
+        #about,
+        #contact,
+        #donation {
+            width: 100%;
+            max-width: 100%;
+            scroll-margin-top: 5rem;
+        }
+
+        #consultation-section > .max-w-4xl {
+            width: 100%;
+            max-width: 56rem;
+            margin-inline: auto;
+        }
+
+        #consultation-section .readings-list-grid > label {
+            min-width: 0;
+        }
+
+        #consultation-section .readings-list-grid > label > div,
+        #consultation-section .readings-list-grid > label span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        #consultation-section input,
+        #consultation-section select,
+        #consultation-section textarea,
+        #reviewForm input,
+        #reviewForm textarea,
+        #contact input,
+        #contact textarea {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .slideshow-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .mySlides {
+            overflow-wrap: anywhere;
+        }
+
+        .carousel-wrap {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .carousel-track {
+            width: 100%;
+            min-width: 0;
+            touch-action: pan-x pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .carousel-track > .review-card,
+        .carousel-track > .blog-card {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        #review-display > .review-card {
+            height: auto !important;
+            align-self: stretch;
+        }
+
+        #review-display .review-card p,
+        .blog-card-title,
+        .blog-card-summary,
+        .blog-article-content p {
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        .blog-article {
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Tablet and compact laptop layouts */
+        @media (max-width: 900px) {
+            main {
+                width: 100%;
+            }
+
+            .carousel-wrap {
+                padding-left: 2.75rem;
+                padding-right: 2.75rem;
+            }
+
+            .carousel-track > .review-card,
+            .carousel-track > .blog-card {
+                flex-basis: calc((100% - 1.5rem) / 2);
+                max-width: calc((100% - 1.5rem) / 2);
+            }
+        }
+
+        /* Phones, including narrow Android and iPhone screens */
+        @media (max-width: 600px) {
+            header .max-w-7xl {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            header a[href="#home"] {
+                font-size: clamp(0.95rem, 4.5vw, 1.25rem);
+                letter-spacing: 0.04em;
+                white-space: nowrap;
+            }
+
+            #home {
+                min-height: auto;
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+
+            #home p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+
+            main section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            #consultation-section {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            #consultation-section > .max-w-4xl {
+                padding: 1rem !important;
+            }
+
+            #consultation-section .grid.md\:grid-cols-2 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #consultation-section .readings-list-grid {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            #consultation-section .readings-list-grid > label {
+                grid-template-columns: 18px minmax(0, 1fr) !important;
+                column-gap: 0.65rem !important;
+                padding: 0.75rem !important;
+            }
+
+            #consultation-section input,
+            #consultation-section select,
+            #consultation-section textarea,
+            #reviewForm input,
+            #reviewForm textarea,
+            #contact input,
+            #contact textarea {
+                font-size: 16px;
+            }
+
+            #consultation-section .grid.grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.4rem;
+            }
+
+            .slideshow-container {
+                min-height: 300px;
+            }
+
+            .mySlides {
+                padding: 1.25rem 0.85rem;
+            }
+
+            .carousel-wrap {
+                padding-left: 2.4rem;
+                padding-right: 2.4rem;
+            }
+
+            .carousel-track > .review-card,
+            .carousel-track > .blog-card,
+            #review-display > .review-card {
+                flex: 0 0 100% !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .carousel-arrow {
+                width: 34px;
+                height: 34px;
+                font-size: 21px;
+            }
+
+            .blog-article {
+                padding: 1.15rem;
+            }
+
+            footer {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        /* Very narrow phones */
+        @media (max-width: 360px) {
+            header a[href="#home"] {
+                font-size: 0.9rem;
+                letter-spacing: 0.02em;
+            }
+
+            #consultation-section > .max-w-4xl {
+                padding: 0.8rem !important;
+            }
+
+            #consultation-section .grid.grid-cols-3 {
+                gap: 0.25rem;
+            }
+
+            .carousel-wrap {
+                padding-left: 2.1rem;
+                padding-right: 2.1rem;
+            }
+        }
+
+        /* Wide desktop screens */
+        @media (min-width: 1280px) {
+            main {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
     </style>
 </head>
 <body class="antialiased">
@@ -1435,17 +1953,7 @@ function calculateTotal() {
     }
 }
 
-        // --- 5. SECURITY & UI HELPERS ---
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 'a' || e.key === 'A')) {
-                e.preventDefault();
-            }
-        });
-        ['copy', 'cut', 'paste'].forEach(evt => {
-            document.addEventListener(evt, e => e.preventDefault());
-        });
-
+        // --- 5. UI HELPERS ---
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
