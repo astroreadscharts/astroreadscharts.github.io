@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <script>
         (function () {
-            const SITE_VERSION = '2026-12-12-v8';
+            const SITE_VERSION = '2026-12-12-v9';
             const url = new URL(window.location.href);
             if (url.searchParams.get('v') !== SITE_VERSION) {
                 url.searchParams.set('v', SITE_VERSION);
@@ -23,166 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
-   <style>
-        /* Consultation & Reviews Layout Isolation for Mobile WebViews */
-        
-/* CONSULTATION AND REVIEWS LAYOUT */
-html, body {
-    margin: 0;
-    padding: 0;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    overflow-x: hidden;
-}
-
-#consultation-section {
-    display: flow-root !important;
-    position: relative;
-    isolation: isolate;
-    float: none !important;
-    clear: both !important;
-    width: 100%;
-    height: auto !important;
-    min-height: 0;
-    max-height: none !important;
-    overflow: visible;
-    scroll-margin-top: 80px;
-    box-sizing: border-box;
-}
-
-#consultation-section > .max-w-4xl,
-#consultation-section #step-1,
-#consultation-section .readings-list-grid {
-    position: relative;
-    height: auto !important;
-    min-height: 0;
-    max-height: none !important;
-}
-
-#consultation-section .readings-list-grid {
-    display: flex !important;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-}
-
-#consultation-section .readings-list-grid > label {
-    display: grid !important;
-    grid-template-columns: 20px minmax(0, 1fr);
-    column-gap: 0.75rem;
-    align-items: start;
-    position: relative;
-    float: none !important;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    height: auto !important;
-    max-height: none !important;
-    margin: 0;
-    padding: 0.875rem;
-    box-sizing: border-box;
-}
-
-#consultation-section .readings-list-grid > label > input {
-    position: static !important;
-    float: none !important;
-    margin: 0.25rem 0 0;
-}
-
-#consultation-section .readings-list-grid > label > div {
-    display: block;
-    position: relative;
-    float: none !important;
-    width: auto;
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    word-break: normal;
-    white-space: normal;
-    box-sizing: border-box;
-}
-
-#reviews {
-    display: block !important;
-    position: relative;
-    isolation: isolate;
-    float: none !important;
-    clear: both !important;
-    width: 100%;
-    height: auto !important;
-    min-height: 0;
-    max-height: none !important;
-    margin-top: 3rem;
-    box-sizing: border-box;
-}
-
-#consultation-section.hidden {
-    display: none !important;
-}
-
-#consultation-section > div {
-    width: 100%;
-    max-width: 56rem;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-}
-
-#step-1 {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-}
-
-.readings-list-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    width: 100%;
-    height: auto;
-}
-
-.readings-list-grid > label {
-    display: flex;
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    margin: 0;
-    box-sizing: border-box;
-    align-items: flex-start;
-}
-
-@media (min-width: 640px) {
-    .readings-list-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    .readings-list-grid > .full-span-card {
-        grid-column: span 2;
-    }
-}
-
-#reviews {
-    display: flow-root !important;
-    position: relative;
-    isolation: isolate;
-    float: none !important;
-    width: 100%;
-    height: auto !important;
-    min-height: 0;
-    max-height: none !important;
-    overflow: visible;
-    clear: both !important;
-    margin-top: 3rem !important;
-    box-sizing: border-box;
-}
-
+    <style>
         /* Custom colors and configuration */
         :root {
             --color-navy: #1A2F4F;
@@ -190,415 +31,30 @@ html, body {
             --color-accent: #E5B80B;
         }
 
-        .nav-link {
-            cursor: pointer;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--color-beige);
-            color: var(--color-navy);
-        }
-        .bg-navy { background-color: var(--color-navy); }
-        .text-navy { color: var(--color-navy); }
-        .border-navy { border-color: var(--color-navy); }
-        .text-accent { color: var(--color-accent); }
-        .bg-accent { background-color: var(--color-accent); }
-        .hero-title {
-            font-family: 'Playfair Display', serif; 
-            font-weight: 700;
-        }
-        .stylish-button:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-/* Consultation Section Transition */
- 
-
-        /* Slideshow styles */
-        .slideshow-container {
-            position: relative;
-            max-width: 900px;
-            margin: auto;
-            overflow: hidden;
-            min-height: 220px;
-            border-radius: 1rem;
-            box-shadow: 0 8px 25px rgba(26, 47, 79, 0.1);
-            border: 1px solid #c9d5e3;
-        }
-        .mySlides {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(160deg, var(--color-beige) 0%, #e8eaf0 100%);
-            padding: 1.5rem 1rem;
-            text-align: center;
-            transition: transform 1.0s ease-in-out;
-            opacity: 1;
-            overflow-y: auto;
-        }
-        @media (max-width: 640px) {
-            .slideshow-container {
-                min-height: 290px;
-            }
-        }
-
-        /* SHARED 3-PER-SCREEN CAROUSEL (REVIEWS & BLOG) */
-        .carousel-wrap {
-            position: relative;
-            padding: 0 3.5rem;
-        }
-        .carousel-track {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: hidden;
-            overflow-y: visible;
-            gap: 1.5rem;
-            padding: 0.25rem 0.1rem 0.75rem;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-            align-items: stretch;
-        }
-        .carousel-track::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* Strictly 3 cards per screen on desktop */
-        .carousel-track > .review-card,
-        .carousel-track > .blog-card {
-            flex: 0 0 calc((100% - 3rem) / 3);
-            max-width: calc((100% - 3rem) / 3);
-            min-width: 0;
-            box-sizing: border-box;
-        }
-
-        .carousel-track.single-item {
-            justify-content: center;
-        }
-        .carousel-track.single-item > .review-card,
-        .carousel-track.single-item > .blog-card {
-            flex: 0 1 620px;
-            max-width: 620px;
-        }
-
-        .carousel-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 1px solid rgba(26, 47, 79, 0.2);
-            background: white;
-            color: var(--color-navy);
-            box-shadow: 0 5px 16px rgba(26, 47, 79, 0.16);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-            font-size: 28px;
-            line-height: 1;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-        }
-        .carousel-arrow:hover:not(:disabled) {
-            transform: translateY(-50%) scale(1.06);
-            box-shadow: 0 8px 20px rgba(26, 47, 79, 0.22);
-        }
-        .carousel-arrow:disabled {
-            cursor: default;
-            opacity: 0.35;
-        }
-        .carousel-arrow-left {
-            left: 0;
-        }
-        .carousel-arrow-right {
-            right: 0;
-        }
-
-        .review-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .review-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(26, 47, 79, 0.12);
-        }
-
-        /* TABLET: 2 cards per screen */
-        @media (max-width: 900px) {
-            .carousel-wrap {
-                padding: 0 3rem;
-            }
-            .carousel-track > .review-card,
-            .carousel-track > .blog-card {
-                flex: 0 0 calc((100% - 1.5rem) / 2);
-                max-width: calc((100% - 1.5rem) / 2);
-            }
-            .carousel-arrow {
-                width: 40px;
-                height: 40px;
-                font-size: 24px;
-            }
-        }
-
-        /* MOBILE: 1 card per screen */
-        @media (max-width: 600px) {
-            .carousel-wrap {
-                padding: 0 2.6rem;
-            }
-            .carousel-track > .review-card,
-            .carousel-track > .blog-card {
-                flex: 0 0 100%;
-                max-width: 100%;
-            }
-            .carousel-arrow {
-                width: 36px;
-                height: 36px;
-                font-size: 22px;
-            }
-        }
-
-        /* Footer background is limited strictly to the footer itself */
-        body { background-color: var(--color-beige); }
-        main { background-color: transparent; }
-        footer { background-color: var(--color-navy); display: block; width: 100%; margin-bottom: 0 !important; }
-        html, body { margin: 0; padding: 0; }
-
-        /* BLOG SECTION */
-        .blog-search { width: 100%; border: 1px solid rgba(26,47,79,.25); background: white; padding: .9rem 1rem; border-radius: .75rem; outline: none; }
-        .blog-search:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(229,184,11,.18); }
-        .blog-card { background: white; border: 1px solid rgba(26,47,79,.12); border-radius: 1rem; overflow: hidden; box-shadow: 0 8px 24px rgba(26,47,79,.08); display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-        .blog-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(26, 47, 79, 0.14); }
-        .blog-card-image { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #e8eaf0; }
-        .blog-card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
-        .blog-card-meta { color: #71620c; font-size: .78rem; font-weight: 700; text-transform: uppercase; margin-bottom: .65rem; }
-        .blog-card-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; line-height: 1.3; font-weight: 700; margin-bottom: .75rem; color: var(--color-navy); }
-        .blog-card-summary { color: rgba(26,47,79,.75); font-size: 0.95rem; line-height: 1.65; margin-bottom: 1.25rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-        .blog-read-button { align-self: flex-start; color: var(--color-navy); font-weight: 700; border-bottom: 2px solid var(--color-accent); padding-bottom: .15rem; cursor: pointer; }
-        .blog-article { max-width: 760px; margin: 0 auto; background: white; padding: clamp(1.5rem,5vw,4rem); border-radius: 1rem; box-shadow: 0 12px 34px rgba(26,47,79,.1); }
-        .blog-article-content p { margin-top: 1.25rem; line-height: 1.85; color: rgba(26,47,79,.86); white-space: pre-wrap; }
-        .blog-back { cursor: pointer; color: var(--color-navy); font-weight: 700; margin-bottom: 2rem; display: inline-flex; align-items: center; gap: .5rem; }
-    
-        /* FINAL RESPONSIVE LAYOUT: Android Chrome, Samsung Internet and WebViews */
-        html {
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-        }
-
         *, *::before, *::after {
             box-sizing: border-box;
         }
 
-        #consultation-section {
-            display: flow-root !important;
-            position: relative !important;
-            float: none !important;
-            clear: both !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            isolation: isolate;
-        }
-
-        #consultation-section > .max-w-4xl,
-        #consultation-section #step-1,
-        #consultation-section #step-2 {
-            display: block;
-            position: relative;
-            float: none !important;
-            width: 100%;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-        }
-
-        #consultation-section .readings-list-grid {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            gap: 1rem !important;
-            width: 100%;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-        }
-
-        #consultation-section .readings-list-grid > label {
-            display: grid !important;
-            grid-template-columns: 20px minmax(0, 1fr) !important;
-            align-items: start !important;
-            column-gap: 0.75rem !important;
-            position: relative !important;
-            float: none !important;
-            width: 100% !important;
-            min-width: 0 !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            margin: 0 !important;
-            padding: 0.875rem !important;
-            line-height: 1.5 !important;
-            white-space: normal !important;
-            overflow: visible !important;
-        }
-
-        #consultation-section .readings-list-grid > label > input {
-            display: block;
-            position: static !important;
-            float: none !important;
-            width: 18px;
-            height: 18px;
-            min-width: 18px;
-            margin: 0.2rem 0 0 !important;
-        }
-
-        #consultation-section .readings-list-grid > label > div {
-            display: block !important;
-            position: relative !important;
-            float: none !important;
-            width: auto !important;
-            min-width: 0 !important;
-            max-width: 100% !important;
-            line-height: 1.55 !important;
-            white-space: normal !important;
-            overflow-wrap: anywhere;
-            word-break: normal;
-        }
-
-        #consultation-section .readings-list-grid > label span {
-            line-height: 1.55 !important;
-            white-space: normal !important;
-        }
-
-        #reviews {
-            display: flow-root !important;
-            position: relative !important;
-            isolation: isolate;
-            float: none !important;
-            clear: both !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            margin: 3rem 0 0 !important;
-            overflow: visible !important;
-        }
-
-        #reviews .carousel-wrap {
-            min-width: 0;
-        }
-
-        #review-display {
-            display: flex !important;
-            flex-flow: row nowrap !important;
-            align-items: stretch !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow-x: auto !important;
-            overflow-y: hidden !important;
-            -webkit-overflow-scrolling: touch;
-            scroll-snap-type: x mandatory;
-        }
-
-        #review-display > .review-card {
-            display: flex !important;
-            flex: 0 0 calc((100% - 3rem) / 3) !important;
-            width: calc((100% - 3rem) / 3) !important;
-            max-width: calc((100% - 3rem) / 3) !important;
-            min-width: 0 !important;
-            height: auto !important;
-            min-height: 0 !important;
-            white-space: normal !important;
-            overflow-wrap: anywhere;
-            scroll-snap-align: start;
-        }
-
-        #review-display .review-card p {
-            position: static !important;
-            height: auto !important;
-            line-height: 1.6 !important;
-            white-space: normal !important;
-            overflow-wrap: anywhere;
-        }
-
-        @media (max-width: 900px) {
-            #review-display > .review-card {
-                flex-basis: calc((100% - 1.5rem) / 2) !important;
-                width: calc((100% - 1.5rem) / 2) !important;
-                max-width: calc((100% - 1.5rem) / 2) !important;
-            }
-        }
-
-        @media (max-width: 600px) {
-            #consultation-section {
-                padding-top: 3rem;
-                padding-bottom: 3rem;
-            }
-
-            #consultation-section > .max-w-4xl {
-                padding: 1.125rem !important;
-            }
-
-            #consultation-section .readings-list-grid {
-                display: flex !important;
-                flex-direction: column !important;
-            }
-
-            #reviews {
-                margin-top: 2.5rem !important;
-                padding-top: 3rem;
-                padding-bottom: 3rem;
-            }
-
-            #review-display > .review-card {
-                flex-basis: 100% !important;
-                width: 100% !important;
-                max-width: 100% !important;
-            }
-
-            #reviews .carousel-wrap {
-                padding-left: 2.6rem;
-                padding-right: 2.6rem;
-            }
-        }
-
-        @media (min-width: 640px) {
-            #consultation-section .readings-list-grid {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            }
-
-            #consultation-section .readings-list-grid > .full-span-card {
-                grid-column: span 2 !important;
-            }
-        }
-
-    
-        /* UNIVERSAL RESPONSIVE LAYOUT: phones, tablets, laptops and desktops */
         html {
             width: 100%;
             min-width: 0;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
             scroll-padding-top: 5rem;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
             width: 100%;
             min-width: 0;
             max-width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-beige);
+            color: var(--color-navy);
             overflow-x: hidden;
         }
 
@@ -612,6 +68,10 @@ html, body {
         .carousel-track {
             min-width: 0;
             max-width: 100%;
+        }
+
+        main {
+            background-color: transparent;
         }
 
         img,
@@ -635,6 +95,21 @@ html, body {
             min-width: 0;
         }
 
+        .nav-link {
+            cursor: pointer;
+        }
+
+        .bg-navy { background-color: var(--color-navy); }
+        .text-navy { color: var(--color-navy); }
+        .border-navy { border-color: var(--color-navy); }
+        .text-accent { color: var(--color-accent); }
+        .bg-accent { background-color: var(--color-accent); }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
         #home h1 {
             font-size: clamp(2.15rem, 5.5vw, 4.5rem);
             line-height: 1.12;
@@ -647,8 +122,127 @@ html, body {
             overflow-wrap: break-word;
         }
 
-        #consultation-section,
-        #reviews,
+        .stylish-button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Consultation & Reviews Layout */
+        #consultation-section {
+            display: block;
+            position: relative;
+            float: none;
+            clear: both;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            overflow: visible;
+            scroll-margin-top: 5rem;
+        }
+
+        #consultation-section.hidden {
+            display: none;
+        }
+
+        #consultation-section > .max-w-4xl,
+        #consultation-section #step-1,
+        #consultation-section #step-2 {
+            display: block;
+            position: relative;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            overflow: visible;
+        }
+
+        #consultation-section > .max-w-4xl {
+            max-width: 56rem;
+            margin-inline: auto;
+        }
+
+        #consultation-section .readings-list-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1rem;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            overflow: visible;
+        }
+
+        #consultation-section .readings-list-grid > label {
+            display: grid;
+            grid-template-columns: 20px minmax(0, 1fr);
+            column-gap: 0.75rem;
+            align-items: start;
+            position: relative;
+            float: none;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            height: auto;
+            max-height: none;
+            margin: 0;
+            padding: 0.875rem;
+            line-height: 1.5;
+            white-space: normal;
+            overflow: visible;
+        }
+
+        #consultation-section .readings-list-grid > label > input {
+            display: block;
+            position: static;
+            float: none;
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            margin: 0.2rem 0 0;
+        }
+
+        #consultation-section .readings-list-grid > label > div,
+        #consultation-section .readings-list-grid > label span {
+            display: block;
+            position: relative;
+            float: none;
+            width: auto;
+            min-width: 0;
+            max-width: 100%;
+            line-height: 1.55;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        @media (min-width: 640px) {
+            #consultation-section .readings-list-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+            }
+
+            #consultation-section .readings-list-grid > .full-span-card {
+                grid-column: span 2;
+            }
+        }
+
+        #reviews {
+            display: block;
+            position: relative;
+            float: none;
+            clear: both;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            overflow: visible;
+            scroll-margin-top: 5rem;
+        }
+
         #blog,
         #about,
         #contact,
@@ -656,22 +250,6 @@ html, body {
             width: 100%;
             max-width: 100%;
             scroll-margin-top: 5rem;
-        }
-
-        #consultation-section > .max-w-4xl {
-            width: 100%;
-            max-width: 56rem;
-            margin-inline: auto;
-        }
-
-        #consultation-section .readings-list-grid > label {
-            min-width: 0;
-        }
-
-        #consultation-section .readings-list-grid > label > div,
-        #consultation-section .readings-list-grid > label span {
-            min-width: 0;
-            overflow-wrap: anywhere;
         }
 
         #consultation-section input,
@@ -683,73 +261,178 @@ html, body {
         #contact textarea {
             width: 100%;
             min-width: 0;
-            box-sizing: border-box;
         }
 
+        /* Slideshow styles */
         .slideshow-container {
+            position: relative;
             width: 100%;
             max-width: 900px;
+            margin: auto;
+            overflow: hidden;
+            min-height: 220px;
+            border-radius: 1rem;
+            box-shadow: 0 8px 25px rgba(26, 47, 79, 0.1);
+            border: 1px solid #c9d5e3;
         }
 
         .mySlides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, var(--color-beige) 0%, #e8eaf0 100%);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: transform 1.0s ease-in-out;
+            opacity: 1;
+            overflow-y: auto;
             overflow-wrap: anywhere;
         }
 
+        @media (max-width: 640px) {
+            .slideshow-container {
+                min-height: 290px;
+            }
+        }
+
+        /* SHARED 3-PER-SCREEN CAROUSEL (REVIEWS & BLOG) */
         .carousel-wrap {
+            position: relative;
             width: 100%;
             min-width: 0;
+            padding: 0 3.5rem;
         }
 
         .carousel-track {
+            display: flex;
+            flex-flow: row nowrap;
             width: 100%;
             min-width: 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            gap: 1.5rem;
+            padding: 0.25rem 0.1rem 0.75rem;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            align-items: stretch;
             touch-action: pan-x pan-y;
             -webkit-overflow-scrolling: touch;
         }
 
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
         .carousel-track > .review-card,
         .carousel-track > .blog-card {
+            flex: 0 0 calc((100% - 3rem) / 3);
+            width: calc((100% - 3rem) / 3);
+            max-width: calc((100% - 3rem) / 3);
             min-width: 0;
-            overflow-wrap: anywhere;
-        }
-
-        #review-display > .review-card {
-            height: auto !important;
+            height: auto;
             align-self: stretch;
-        }
-
-        #review-display .review-card p,
-        .blog-card-title,
-        .blog-card-summary,
-        .blog-article-content p {
             overflow-wrap: anywhere;
-            word-break: normal;
+            scroll-snap-align: start;
         }
 
-        .blog-article {
-            width: 100%;
-            min-width: 0;
+        .carousel-track.single-item {
+            justify-content: center;
         }
 
-        /* Tablet and compact laptop layouts */
+        .carousel-track.single-item > .review-card,
+        .carousel-track.single-item > .blog-card {
+            flex: 0 1 620px;
+            width: auto;
+            max-width: 620px;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(26, 47, 79, 0.2);
+            background: white;
+            color: var(--color-navy);
+            box-shadow: 0 5px 16px rgba(26, 47, 79, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 28px;
+            line-height: 1;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .carousel-arrow:hover:not(:disabled) {
+            transform: translateY(-50%) scale(1.06);
+            box-shadow: 0 8px 20px rgba(26, 47, 79, 0.22);
+        }
+
+        .carousel-arrow:disabled {
+            cursor: default;
+            opacity: 0.35;
+        }
+
+        .carousel-arrow-left {
+            left: 0;
+        }
+
+        .carousel-arrow-right {
+            right: 0;
+        }
+
+        .review-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(26, 47, 79, 0.12);
+        }
+
+        .review-card p {
+            position: static;
+            height: auto;
+            line-height: 1.6;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        /* TABLET: 2 cards per screen */
         @media (max-width: 900px) {
             main {
                 width: 100%;
             }
 
             .carousel-wrap {
-                padding-left: 2.75rem;
-                padding-right: 2.75rem;
+                padding: 0 2.75rem;
             }
 
             .carousel-track > .review-card,
             .carousel-track > .blog-card {
-                flex-basis: calc((100% - 1.5rem) / 2);
+                flex: 0 0 calc((100% - 1.5rem) / 2);
+                width: calc((100% - 1.5rem) / 2);
                 max-width: calc((100% - 1.5rem) / 2);
+            }
+
+            .carousel-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
             }
         }
 
-        /* Phones, including narrow Android and iPhone screens */
+        /* MOBILE: 1 card per screen */
         @media (max-width: 600px) {
             header .max-w-7xl {
                 padding-left: 0.75rem;
@@ -779,12 +462,11 @@ html, body {
             }
 
             #consultation-section {
-                padding-left: 0.75rem;
-                padding-right: 0.75rem;
+                padding: 3rem 0.75rem;
             }
 
             #consultation-section > .max-w-4xl {
-                padding: 1rem !important;
+                padding: 1rem;
             }
 
             #consultation-section .grid.md\:grid-cols-2 {
@@ -792,14 +474,14 @@ html, body {
             }
 
             #consultation-section .readings-list-grid {
-                display: flex !important;
-                flex-direction: column !important;
+                display: flex;
+                flex-direction: column;
             }
 
             #consultation-section .readings-list-grid > label {
-                grid-template-columns: 18px minmax(0, 1fr) !important;
-                column-gap: 0.65rem !important;
-                padding: 0.75rem !important;
+                grid-template-columns: 18px minmax(0, 1fr);
+                column-gap: 0.65rem;
+                padding: 0.75rem;
             }
 
             #consultation-section input,
@@ -817,6 +499,10 @@ html, body {
                 gap: 0.4rem;
             }
 
+            #reviews {
+                padding: 3rem 1rem;
+            }
+
             .slideshow-container {
                 min-height: 300px;
             }
@@ -831,11 +517,10 @@ html, body {
             }
 
             .carousel-track > .review-card,
-            .carousel-track > .blog-card,
-            #review-display > .review-card {
-                flex: 0 0 100% !important;
-                width: 100% !important;
-                max-width: 100% !important;
+            .carousel-track > .blog-card {
+                flex: 0 0 100%;
+                width: 100%;
+                max-width: 100%;
             }
 
             .carousel-arrow {
@@ -861,7 +546,7 @@ html, body {
             }
 
             #consultation-section > .max-w-4xl {
-                padding: 0.8rem !important;
+                padding: 0.8rem;
             }
 
             #consultation-section .grid.grid-cols-3 {
@@ -874,143 +559,129 @@ html, body {
             }
         }
 
-        /* Wide desktop screens */
-        @media (min-width: 1280px) {
-            main {
-                margin-left: auto;
-                margin-right: auto;
-            }
+        /* BLOG SECTION */
+        .blog-search {
+            width: 100%;
+            border: 1px solid rgba(26,47,79,.25);
+            background: white;
+            padding: .9rem 1rem;
+            border-radius: .75rem;
+            outline: none;
         }
 
-    
-        /* FINAL FIX: keep the complete consultation form in normal document flow */
-        #consultation-section {
-            display: block !important;
-            position: relative !important;
-            float: none !important;
-            clear: both !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            contain: none !important;
-            transform: none !important;
-            isolation: auto !important;
-            padding-bottom: 5rem !important;
+        .blog-search:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(229,184,11,.18);
         }
 
-        #consultation-section > .max-w-4xl {
-            display: flow-root !important;
-            position: static !important;
-            float: none !important;
-            width: 100% !important;
-            max-width: 56rem !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            contain: none !important;
-            transform: none !important;
-            margin: 0 auto !important;
+        .blog-card {
+            background: white;
+            border: 1px solid rgba(26,47,79,.12);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(26,47,79,.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        #consultation-section #step-1,
-        #consultation-section #step-2 {
-            display: block !important;
-            position: static !important;
-            float: none !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            contain: none !important;
-            transform: none !important;
+        .blog-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(26, 47, 79, 0.14);
         }
 
-        #consultation-section #step-1 > *,
-        #consultation-section #step-2 > * {
-            max-height: none !important;
+        .blog-card-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            background: #e8eaf0;
         }
 
-        #consultation-section .readings-list-grid {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            position: static !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
+        .blog-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        #consultation-section .readings-list-grid > label {
-            display: grid !important;
-            grid-template-columns: 20px minmax(0, 1fr) !important;
-            position: static !important;
-            float: none !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            align-items: start !important;
-            white-space: normal !important;
+        .blog-card-meta {
+            color: #71620c;
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: .65rem;
         }
 
-        #consultation-section .readings-list-grid > label > div {
-            position: static !important;
-            display: block !important;
-            width: auto !important;
-            min-width: 0 !important;
-            max-width: 100% !important;
-            white-space: normal !important;
-            overflow-wrap: anywhere !important;
+        .blog-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            line-height: 1.3;
+            font-weight: 700;
+            margin-bottom: .75rem;
+            color: var(--color-navy);
+            overflow-wrap: anywhere;
+            word-break: normal;
         }
 
-        #reviews {
-            display: block !important;
-            position: relative !important;
-            float: none !important;
-            clear: both !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            contain: none !important;
-            transform: none !important;
-            margin: 0 !important;
-            padding-top: 5rem !important;
+        .blog-card-summary {
+            color: rgba(26,47,79,.75);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            word-break: normal;
         }
 
-        #reviews > .max-w-6xl,
-        #reviews > .max-w-6xl > .text-center {
-            position: static !important;
-            display: block !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            transform: none !important;
+        .blog-read-button {
+            align-self: flex-start;
+            color: var(--color-navy);
+            font-weight: 700;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: .15rem;
+            cursor: pointer;
         }
 
-        @media (max-width: 600px) {
-            #consultation-section {
-                padding: 3rem 0.75rem 4rem !important;
-            }
-
-            #consultation-section > .max-w-4xl {
-                padding: 1rem !important;
-            }
-
-            #reviews {
-                padding: 4rem 1rem 3rem !important;
-            }
+        .blog-article {
+            width: 100%;
+            min-width: 0;
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            padding: clamp(1.5rem,5vw,4rem);
+            border-radius: 1rem;
+            box-shadow: 0 12px 34px rgba(26,47,79,.1);
         }
 
+        .blog-article-content p {
+            margin-top: 1.25rem;
+            line-height: 1.85;
+            color: rgba(26,47,79,.86);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        .blog-back {
+            cursor: pointer;
+            color: var(--color-navy);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        footer {
+            background-color: var(--color-navy);
+            display: block;
+            width: 100%;
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -1090,8 +761,8 @@ html, body {
             </div>
         </section>
 
-        <!-- Book A Consultation Section (CONDITIONAL DISPLAY) -->
-	<section id="consultation-section" style="display: block; position: relative; width: 100%; height: auto; max-height: none; overflow: visible;" class="py-20 px-4 bg-navy text-white">
+        <!-- Book A Consultation Section -->
+        <section id="consultation-section" class="py-20 px-4 bg-navy text-white">
             <h2 class="text-4xl font-bold text-center mb-12 text-accent">Begin Your Journey</h2>
             
             <div class="max-w-4xl mx-auto bg-white p-5 sm:p-8 md:p-12 rounded-xl shadow-2xl text-navy">
@@ -1150,7 +821,7 @@ html, body {
                                 </div>
                             </label>
 
-                          <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 full-span-card">
+                            <label class="p-3.5 border-2 border-accent rounded-lg flex items-start cursor-pointer bg-accent/5 full-span-card">
                                 <input type="checkbox" name="reading_type" value="Personal_Cosmic_Clarity" data-price="99" onchange="calculateTotal()" class="mt-1 mr-3 shrink-0 accent-accent">
                                 <div>
                                     <span class="font-bold block text-navy mb-1">The Personal Cosmic Clarity Reading ($99)</span>
@@ -1519,7 +1190,7 @@ html, body {
             </div>
         </section>
 
-       <!-- CLIENT REVIEWS SECTION (3 PER SCREEN WITH SIDE SCROLL ARROWS) -->
+        <!-- CLIENT REVIEWS SECTION (3 PER SCREEN WITH SIDE SCROLL ARROWS) -->
         <section id="reviews" class="relative clear-both py-20 px-4 bg-white">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-12">
@@ -1785,10 +1456,11 @@ html, body {
                 termsModal.classList.remove('flex');
             }
         }
-// --- 2. NAVIGATION & VISIBILITY ---
+
+        // --- 2. NAVIGATION & VISIBILITY ---
         function showConsultationForm() {
             calculateTotal();
-            document.getElementById('consultation-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('consultation-section').scrollIntoView({ behavior: 'auto', block: 'start' });
         }
 
         document.getElementById('consultation-menu-link').addEventListener('click', showConsultationForm);
@@ -1797,80 +1469,75 @@ html, body {
             showConsultationForm();
         });
 
-
         // --- 3. DYNAMIC PRICING LOGIC ---
-function calculateTotal() {
-    const checkboxes = document.querySelectorAll('input[name="reading_type"]:checked');
-    let subtotal = 0;
-    let discount = 0;
+        function calculateTotal() {
+            const checkboxes = document.querySelectorAll('input[name="reading_type"]:checked');
+            let subtotal = 0;
+            let discount = 0;
 
-    if (checkboxes.length === 0) {
-        finalPrice = 0;
-        priceSummaryDiv.classList.add('hidden');
-        return;
-    }
+            if (checkboxes.length === 0) {
+                finalPrice = 0;
+                priceSummaryDiv.classList.add('hidden');
+                return;
+            }
 
-    // Packages that NEVER receive any discount ($99, $150, $250)
-    const noOfferValues = ['Personal_Cosmic_Clarity', 'Two_Month_Celestial_Guidance', 'Elite_Three_Month_Guidance'];
-    
-    let hasMainPackage = false;
-    let otherOptionsSubtotal = 0;
-    let otherOptionsCount = 0;
+            const noOfferValues = ['Personal_Cosmic_Clarity', 'Two_Month_Celestial_Guidance', 'Elite_Three_Month_Guidance'];
+            
+            let hasMainPackage = false;
+            let otherOptionsSubtotal = 0;
+            let otherOptionsCount = 0;
 
-    checkboxes.forEach(cb => {
-        const price = parseFloat(cb.getAttribute('data-price'));
-        subtotal += price;
+            checkboxes.forEach(cb => {
+                const price = parseFloat(cb.getAttribute('data-price'));
+                subtotal += price;
 
-        if (noOfferValues.includes(cb.value) || price >= 99) {
-            hasMainPackage = true;
-        } else {
-            otherOptionsSubtotal += price;
-            otherOptionsCount++;
+                if (noOfferValues.includes(cb.value) || price >= 99) {
+                    hasMainPackage = true;
+                } else {
+                    otherOptionsSubtotal += price;
+                    otherOptionsCount++;
+                }
+            });
+
+            let discountText = '';
+
+            if (hasMainPackage) {
+                if (otherOptionsSubtotal > 0) {
+                    discount = otherOptionsSubtotal * 0.50;
+                    discountText = '50% Off Additional Readings';
+                }
+            } else {
+                if (otherOptionsCount >= 6) {
+                    discount = otherOptionsSubtotal * 0.50;
+                    discountText = '50% Bundle Discount';
+                } else if (otherOptionsCount >= 3) {
+                    discount = otherOptionsSubtotal * 0.25;
+                    discountText = '25% Bundle Discount';
+                }
+            }
+
+            finalPrice = subtotal - discount;
+
+            priceSummaryDiv.innerHTML = `
+                <div class="p-3 bg-navy/5 rounded border border-navy/10 text-xs">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    ${discount > 0 ? `
+                        <div class="flex justify-between text-green-600 font-bold">
+                            <span>${discountText}</span>
+                            <span>-$${discount.toFixed(2)}</span>
+                        </div>
+                    ` : ''}
+                    <div class="flex justify-between font-bold text-sm mt-1 border-t pt-1 text-navy">
+                        <span>Total Amount Due:</span>
+                        <span>$${finalPrice.toFixed(2)}</span>
+                    </div>
+                </div>`;
+
+            priceSummaryDiv.classList.remove('hidden');
         }
-    });
-
-    let discountText = '';
-
-    if (hasMainPackage) {
-        // $99, $150, and $250 stay at full price.
-        // Any OTHER options added alongside them get 50% off immediately.
-        if (otherOptionsSubtotal > 0) {
-            discount = otherOptionsSubtotal * 0.50;
-            discountText = '50% Off Additional Readings';
-        }
-    } else {
-        // Standard bundle logic when ONLY standard options ($20 / $45) are selected
-        if (otherOptionsCount >= 6) {
-            discount = otherOptionsSubtotal * 0.50;
-            discountText = '50% Bundle Discount';
-        } else if (otherOptionsCount >= 3) {
-            discount = otherOptionsSubtotal * 0.25;
-            discountText = '25% Bundle Discount';
-        }
-    }
-
-    finalPrice = subtotal - discount;
-
-    priceSummaryDiv.innerHTML = `
-        <div class="p-3 bg-navy/5 rounded border border-navy/10 text-xs">
-            <div class="flex justify-between">
-                <span>Subtotal:</span>
-                <span>$${subtotal.toFixed(2)}</span>
-            </div>
-            ${discount > 0 ? `
-                <div class="flex justify-between text-green-600 font-bold">
-                    <span>${discountText}</span>
-                    <span>-$${discount.toFixed(2)}</span>
-                </div>
-            ` : ''}
-            <div class="flex justify-between font-bold text-sm mt-1 border-t pt-1 text-navy">
-                <span>Total Amount Due:</span>
-                <span>$${finalPrice.toFixed(2)}</span>
-            </div>
-        </div>`;
-
-    priceSummaryDiv.classList.remove('hidden');
-}
 
         // --- BIRTH DATE / TIME VALIDATION ---
         function isLeapYear(year) {
@@ -1967,127 +1634,122 @@ function calculateTotal() {
         });
 
         // --- 4. CORE SUBMISSION & TRANSITION ---
-       	async function submitAndProceed() {
-    const nameInput = document.getElementById('name').value.trim();
-    const emailInput = document.getElementById('email').value.trim();
-    const placeInput = document.getElementById('place').value.trim();
-    const questionsInput = document.getElementById('questions').value.trim();
-    const dobEl = document.getElementById('dob');
-    const timeEl = document.getElementById('time');
-    const termsCheckbox = document.getElementById('terms-consent');
-    const selectedReadings = Array.from(document.querySelectorAll('input[name="reading_type"]:checked'));
+        async function submitAndProceed() {
+            const nameInput = document.getElementById('name').value.trim();
+            const emailInput = document.getElementById('email').value.trim();
+            const placeInput = document.getElementById('place').value.trim();
+            const questionsInput = document.getElementById('questions').value.trim();
+            const dobEl = document.getElementById('dob');
+            const timeEl = document.getElementById('time');
+            const termsCheckbox = document.getElementById('terms-consent');
+            const selectedReadings = Array.from(document.querySelectorAll('input[name="reading_type"]:checked'));
 
-    // 1. Validate required text/select inputs
-    const fields = ['name', 'dob', 'time', 'place', 'email'];
-    const allFilled = fields.every(id => document.getElementById(id).value.trim() !== "");
+            const fields = ['name', 'dob', 'time', 'place', 'email'];
+            const allFilled = fields.every(id => document.getElementById(id).value.trim() !== "");
 
-    if (!allFilled) return alertCustom('Please provide your full birth details.');
+            if (!allFilled) return alertCustom('Please provide your full birth details.');
 
-    // 2. Validate Birth Date & Birth Time dropdowns
-    const dobError = document.getElementById('dob-error');
-    const timeError = document.getElementById('time-error');
-    dobError.classList.add('hidden');
-    timeError.classList.add('hidden');
-    dobEl.classList.remove('border-red-500');
-    timeEl.classList.remove('border-red-500');
+            const dobError = document.getElementById('dob-error');
+            const timeError = document.getElementById('time-error');
+            dobError.classList.add('hidden');
+            timeError.classList.add('hidden');
+            dobEl.classList.remove('border-red-500');
+            timeEl.classList.remove('border-red-500');
 
-    let invalidBirthDetails = false;
+            let invalidBirthDetails = false;
 
-    if (!isValidBirthDate(dobEl.value.trim())) {
-        dobError.textContent = 'Please select a valid year, month and day.';
-        dobError.classList.remove('hidden');
-        ['birth-year', 'birth-month', 'birth-day'].forEach(id => {
-            const field = document.getElementById(id);
-            if (field) field.classList.add('border-red-500');
-        });
-        invalidBirthDetails = true;
-    }
-
-    if (!isValidBirthTime(timeEl.value.trim())) {
-        timeError.textContent = 'Please select hour, minute and AM/PM.';
-        timeError.classList.remove('hidden');
-        ['birth-hour', 'birth-minute', 'birth-meridiem'].forEach(id => {
-            const field = document.getElementById(id);
-            if (field) field.classList.add('border-red-500');
-        });
-        invalidBirthDetails = true;
-    }
-
-    if (invalidBirthDetails) return;
-
-    // 3. Validate at least one reading and Terms checkbox
-    if (selectedReadings.length === 0) return alertCustom('Please select at least one reading type.');
-    if (termsCheckbox && !termsCheckbox.checked) {
-        return alertCustom('Please confirm the Terms of Service & Legal Disclaimer before proceeding.');
-    }
-
-    const btn = document.getElementById('proceed-button');
-    btn.disabled = true;
-    btn.innerText = "Securing your path...";
-
-    const readingList = selectedReadings.map(c => c.value);
-    const hasReport = readingList.includes('Detailed Report');
-
-    // 4. Payload matched directly to your Formspree columns + standard anti-spam fields
-    const payload = {
-        '1_Full Name': nameInput,
-        '1_Email': emailInput,
-        '1_Birth Date': dobEl.value.trim(),
-        '1_Birth Time': timeEl.value.trim(),
-        '1_Birth Place': placeInput,
-        'Selected Services': readingList.join(', '),
-        'Total Amount': `$${finalPrice.toFixed(2)}`,
-        'Specific Questions': questionsInput || 'None provided',
-        email: emailInput,
-        _replyto: emailInput,
-        _subject: `New Reading Booking - ${nameInput} ($${finalPrice.toFixed(2)})`,
-        message: `Client: ${nameInput} | DOB: ${dobEl.value.trim()} ${timeEl.value.trim()} | Place: ${placeInput} | Services: ${readingList.join(', ')} | Total: $${finalPrice.toFixed(2)} | Questions: ${questionsInput || 'None'}`
-    };
-
-    try {
-        const response = await fetch(FORMSPREE_ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-        });
-
-        const result = await response.json().catch(() => ({}));
-
-        if (response.ok) {
-            document.getElementById('display-user-name').innerText = nameInput;
-            document.getElementById('final-amount-display').innerText = `$${finalPrice.toFixed(2)}`;
-            document.getElementById('dynamic-paypal-link').href = `https://www.paypal.com/paypalme/mvmahesh888/${finalPrice.toFixed(2)}`;
-
-            const msgEl = document.getElementById('personalized-message');
-            if (hasReport) {
-                msgEl.innerText = "Once payment is received, your reading will be blocked in and our experts will begin crafting your celestial analysis.";
-            } else {
-                msgEl.innerHTML = `Once payment is received, your reading will be blocked in. Please message us on the FB Profile - <a href="https://www.facebook.com/vardhan.astro" target="_blank" class="text-accent underline font-bold">Vardhan Astro</a> profile to finalize your session time.`;
+            if (!isValidBirthDate(dobEl.value.trim())) {
+                dobError.textContent = 'Please select a valid year, month and day.';
+                dobError.classList.remove('hidden');
+                ['birth-year', 'birth-month', 'birth-day'].forEach(id => {
+                    const field = document.getElementById(id);
+                    if (field) field.classList.add('border-red-500');
+                });
+                invalidBirthDetails = true;
             }
 
-            step1.classList.add('hidden');
-            step2.classList.remove('hidden');
-            consultationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-            const errorDetail = (result.errors && result.errors.map(e => e.message).join(', ')) || 'Submission failed.';
-            throw new Error(errorDetail);
+            if (!isValidBirthTime(timeEl.value.trim())) {
+                timeError.textContent = 'Please select hour, minute and AM/PM.';
+                timeError.classList.remove('hidden');
+                ['birth-hour', 'birth-minute', 'birth-meridiem'].forEach(id => {
+                    const field = document.getElementById(id);
+                    if (field) field.classList.add('border-red-500');
+                });
+                invalidBirthDetails = true;
+            }
+
+            if (invalidBirthDetails) return;
+
+            if (selectedReadings.length === 0) return alertCustom('Please select at least one reading type.');
+            if (termsCheckbox && !termsCheckbox.checked) {
+                return alertCustom('Please confirm the Terms of Service & Legal Disclaimer before proceeding.');
+            }
+
+            const btn = document.getElementById('proceed-button');
+            btn.disabled = true;
+            btn.innerText = "Securing your path...";
+
+            const readingList = selectedReadings.map(c => c.value);
+            const hasReport = readingList.includes('Detailed Report');
+
+            const payload = {
+                '1_Full Name': nameInput,
+                '1_Email': emailInput,
+                '1_Birth Date': dobEl.value.trim(),
+                '1_Birth Time': timeEl.value.trim(),
+                '1_Birth Place': placeInput,
+                'Selected Services': readingList.join(', '),
+                'Total Amount': `$${finalPrice.toFixed(2)}`,
+                'Specific Questions': questionsInput || 'None provided',
+                email: emailInput,
+                _replyto: emailInput,
+                _subject: `New Reading Booking - ${nameInput} ($${finalPrice.toFixed(2)})`,
+                message: `Client: ${nameInput} | DOB: ${dobEl.value.trim()} ${timeEl.value.trim()} | Place: ${placeInput} | Services: ${readingList.join(', ')} | Total: $${finalPrice.toFixed(2)} | Questions: ${questionsInput || 'None'}`
+            };
+
+            try {
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (response.ok) {
+                    document.getElementById('display-user-name').innerText = nameInput;
+                    document.getElementById('final-amount-display').innerText = `$${finalPrice.toFixed(2)}`;
+                    document.getElementById('dynamic-paypal-link').href = `https://www.paypal.com/paypalme/mvmahesh888/${finalPrice.toFixed(2)}`;
+
+                    const msgEl = document.getElementById('personalized-message');
+                    if (hasReport) {
+                        msgEl.innerText = "Once payment is received, your reading will be blocked in and our experts will begin crafting your celestial analysis.";
+                    } else {
+                        msgEl.innerHTML = `Once payment is received, your reading will be blocked in. Please message us on the FB Profile - <a href="https://www.facebook.com/vardhan.astro" target="_blank" class="text-accent underline font-bold">Vardhan Astro</a> profile to finalize your session time.`;
+                    }
+
+                    step1.classList.add('hidden');
+                    step2.classList.remove('hidden');
+                    consultationSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+                } else {
+                    const errorDetail = (result.errors && result.errors.map(e => e.message).join(', ')) || 'Submission failed.';
+                    throw new Error(errorDetail);
+                }
+            } catch (error) {
+                alertCustom(`Error: ${error.message || 'There was an error sending your details. Please try again.'}`);
+                btn.disabled = false;
+                btn.innerText = "Submit Details & Proceed to Payment";
+            }
         }
-    } catch (error) {
-        alertCustom(`Error: ${error.message || 'There was an error sending your details. Please try again.'}`);
-        btn.disabled = false;
-        btn.innerText = "Submit Details & Proceed to Payment";
-    }
-}
 
         // --- 5. UI HELPERS ---
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Slideshow Logic
         let slideIndex = 0; 
         const slides = document.getElementsByClassName("mySlides");
         function showSlides() {
@@ -2112,7 +1774,6 @@ function calculateTotal() {
             function getPageStep() {
                 const styles = getComputedStyle(container);
                 const gap = parseFloat(styles.columnGap || styles.gap || 0);
-                // Advancing by clientWidth + gap scrolls cleanly to the exact next set of 3 cards (or 2/1 on mobile)
                 return container.clientWidth + gap;
             }
 
@@ -2120,7 +1781,7 @@ function calculateTotal() {
                 const items = container.querySelectorAll(itemSelector);
                 const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
 
-                if (items.length <= 3 && window.innerWidth > 900 || maxScroll <= 4) {
+                if ((items.length <= 3 && window.innerWidth > 900) || maxScroll <= 4) {
                     if (prev) prev.style.display = 'none';
                     if (next) next.style.display = 'none';
                     return;
@@ -2514,14 +2175,14 @@ function calculateTotal() {
                 image.classList.add('hidden');
             }
             history.replaceState(null, '', '#blog=' + encodeURIComponent(post.slug));
-            document.getElementById('blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('blog').scrollIntoView({ behavior: 'auto', block: 'start' });
         }
 
         function closeBlogPost() {
             document.getElementById('blog-article-view').classList.add('hidden');
             document.getElementById('blog-list-view').classList.remove('hidden');
             history.replaceState(null, '', '#blog');
-            document.getElementById('blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('blog').scrollIntoView({ behavior: 'auto', block: 'start' });
             initPagedCarousel({
                 trackId: 'blog-grid',
                 prevId: 'blog-prev',
@@ -2590,8 +2251,8 @@ function calculateTotal() {
             }
         });
     </script>
-
-
- 
 </body>
 </html>
+```[cite: 1, 2]
+
+Also make sure you upload/commit this updated file to your live host (such as GitHub Pages) and test in an incognito/private window so the mobile browser doesn't show an older cached version[cite: 1, 2].
